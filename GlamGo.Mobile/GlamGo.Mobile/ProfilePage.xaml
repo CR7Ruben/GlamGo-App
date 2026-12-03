@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.ProfilePage"
+    BackgroundColor="{StaticResource GlamGoBackground}"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,25,24,40"
+                             Spacing="18">
+
+            <Button Text="← Volver"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource GlamGoPink}"
+                    HorizontalOptions="Start"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Mi perfil 💗"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource GlamGoText}"/>
+
+            <Label Text="Consulta y actualiza tu información personal."
+                   FontSize="14"
+                   TextColor="{StaticResource Gray600}"/>
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsVisible="False"
+                Color="{StaticResource GlamGoPink}"/>
+
+            <Label x:Name="ErrorLabel"
+                   IsVisible="False"
+                   TextColor="#B94A48"/>
+
+            <Button x:Name="RetryButton"
+                    Text="Volver a intentar"
+                    IsVisible="False"
+                    BackgroundColor="{StaticResource GlamGoPink}"
+                    TextColor="White"
+                    Clicked="OnRetryClicked"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="#F2DCE5"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Border BackgroundColor="#FFF0F5"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 45"
+                            HeightRequest="90"
+                            WidthRequest="90"
+                            HorizontalOptions="Center">
+
+                        <Label Text="👩"
+                               FontSize="42"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <Label x:Name="WelcomeLabel"
+                           Text="Mi cuenta"
+                           FontSize="21"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Label Text="Nombre completo"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Tu nombre"
+                           MaxLength="120"
+                           BackgroundColor="#FFF7FA"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Label Text="Correo electrónico"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Entry x:Name="EmailEntry"
+                           IsReadOnly="True"
+                           BackgroundColor="#F4F4F4"
+                           TextColor="{StaticResource Gray600}"/>
+
+                    <Label Text="El correo no se puede modificar desde esta pantalla."
+                           FontSize="12"
+                           TextColor="{StaticResource Gray600}"/>
+
+                    <Label Text="Teléfono"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Entry x:Name="PhoneEntry"
+                           Placeholder="Tu número de teléfono"
+                           Keyboard="Telephone"
+                           MaxLength="20"
+                           BackgroundColor="#FFF7FA"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Label x:Name="RoleLabel"
+                           TextColor="{StaticResource Gray600}"
+                           FontSize="13"/>
+
+                    <Button x:Name="SaveButton"
+                            Text="Guardar cambios 💗"
+                            BackgroundColor="{StaticResource GlamGoPink}"
+                            TextColor="White"
+                            CornerRadius="14"
+                            HeightRequest="50"
+                            Clicked="OnSaveClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#F2DCE5"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Seguridad de mi cuenta"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Label Text="Contraseña actual"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Entry x:Name="CurrentPasswordEntry"
+                           Placeholder="Contraseña actual"
+                           IsPassword="True"/>
+
+                    <Label Text="Nueva contraseña"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Entry x:Name="NewPasswordEntry"
+                           Placeholder="Mínimo 8 caracteres"
+                           IsPassword="True"/>
+
+                    <Label Text="Confirmar nueva contraseña"
+                           TextColor="{StaticResource GlamGoText}"/>
+
+                    <Entry x:Name="ConfirmPasswordEntry"
+                           Placeholder="Repite la contraseña"
+                           IsPassword="True"/>
+
+                    <Button x:Name="PasswordButton"
+                            Text="Cambiar contraseña"
+                            BackgroundColor="#FFF0F5"
+                            TextColor="{StaticResource GlamGoPink}"
+                            CornerRadius="14"
+                            Clicked="OnChangePasswordClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

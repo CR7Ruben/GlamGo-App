@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.FavoritesPage"
+    Title="Mis favoritos"
+    BackgroundColor="#FDF3F5"
+    Shell.NavBarIsVisible="False">
+
+    <Grid
+        RowDefinitions="Auto,*"
+        RowSpacing="18"
+        Padding="22,24,22,10">
+
+        <!-- ENCABEZADO -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Spacing="9">
+
+            <Label
+                Text="← Volver"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="#D85C89">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnBackTapped"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+
+            <Label
+                Text="TU COLECCIÓN"
+                FontSize="11"
+                FontAttributes="Bold"
+                CharacterSpacing="2"
+                TextColor="#D85C89"/>
+
+            <Label
+                Text="Mis favoritos"
+                FontSize="27"
+                FontAttributes="Bold"
+                TextColor="#2D2327"/>
+
+            <Label
+                Text="Tus salones preferidos, siempre a tu alcance."
+                FontSize="13"
+                TextColor="#665B60"/>
+
+            <Label
+                x:Name="CantidadLabel"
+                Text=""
+                FontSize="13"
+                FontAttributes="Bold"
+                TextColor="#D85C89"/>
+
+        </VerticalStackLayout>
+
+        <!-- CONTENIDO -->
+        <Grid Grid.Row="1">
+
+            <RefreshView
+                x:Name="Refrescar"
+                Refreshing="OnRefreshing">
+
+                <ScrollView>
+
+                    <VerticalStackLayout
+                        x:Name="Lista"
+                        Spacing="16"
+                        Padding="0,5,0,24"/>
+
+                </ScrollView>
+
+            </RefreshView>
+
+            <!-- INDICADOR DE CARGA -->
+            <VerticalStackLayout
+                x:Name="LoadingLayout"
+                IsVisible="False"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="12">
+
+                <ActivityIndicator
+                    x:Name="LoadingIndicator"
+                    IsRunning="False"
+                    Color="#D85C89"
+                    WidthRequest="45"
+                    HeightRequest="45"/>
+
+                <Label
+                    Text="Cargando favoritos..."
+                    FontSize="14"
+                    TextColor="#665B60"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

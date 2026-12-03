@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    
+    <!-- Colores principales de GlamGo -->
+    <Color x:Key="Primary">#C34D80</Color>
+    <Color x:Key="PrimaryDark">#A83E6B</Color>
+    <Color x:Key="PrimaryDarkText">#292027</Color>
+    <Color x:Key="Secondary">#F8E3EC</Color>
+    <Color x:Key="SecondaryDarkText">#A83E6B</Color>
+    <Color x:Key="Tertiary">#D6A76A</Color>
+
+    <!-- Colores de la identidad visual -->
+    <Color x:Key="GlamGoPink">#C34D80</Color>
+    <Color x:Key="GlamGoLightPink">#F8E3EC</Color>
+    <Color x:Key="GlamGoPastelPink">#FAD6E5</Color>
+    <Color x:Key="GlamGoBackground">#FAF7FA</Color>
+    <Color x:Key="GlamGoText">#292027</Color>
+    <Color x:Key="GlamGoGold">#D6A76A</Color>
+
+    <!-- Colores base -->
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="Magenta">#C34D80</Color>
+    <Color x:Key="MidnightBlue">#292027</Color>
+    <Color x:Key="OffBlack">#292027</Color>
+
+    <!-- Escala de grises -->
+    <Color x:Key="Gray100">#F5F5F5</Color>
+    <Color x:Key="Gray200">#E8E3E6</Color>
+    <Color x:Key="Gray300">#D1C9CD</Color>
+    <Color x:Key="Gray400">#A89EA3</Color>
+    <Color x:Key="Gray500">#81777C</Color>
+    <Color x:Key="Gray600">#60565B</Color>
+    <Color x:Key="Gray900">#292027</Color>
+    <Color x:Key="Gray950">#1C171A</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="PrimaryBrush"
+                     Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="SecondaryBrush"
+                     Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="TertiaryBrush"
+                     Color="{StaticResource Tertiary}"/>
+    <SolidColorBrush x:Key="WhiteBrush"
+                     Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush"
+                     Color="{StaticResource Black}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush"
+                     Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush"
+                     Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush"
+                     Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush"
+                     Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush"
+                     Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush"
+                     Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush"
+                     Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush"
+                     Color="{StaticResource Gray950}"/>
+
+</ResourceDictionary>

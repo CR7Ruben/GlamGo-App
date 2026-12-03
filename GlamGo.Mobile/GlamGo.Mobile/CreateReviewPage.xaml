@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.CreateReviewPage"
+    BackgroundColor="#FDF3F5"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24,28,24,40"
+            Spacing="20">
+
+            <Label
+                Text="← Volver"
+                TextColor="#D85C89"
+                FontSize="15"
+                FontAttributes="Bold">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnBackTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label
+                Text="TU EXPERIENCIA"
+                TextColor="#D85C89"
+                FontSize="12"
+                FontAttributes="Bold"
+                CharacterSpacing="2"/>
+
+            <Label
+                Text="Califica tu servicio"
+                TextColor="#2D2327"
+                FontSize="28"
+                FontAttributes="Bold"/>
+
+            <Label
+                Text="Tu opinión ayuda a otras personas a encontrar su salón ideal."
+                TextColor="#665B60"
+                FontSize="14"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F0DEE5"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label
+                        Text="¿Cómo fue tu experiencia?"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#2D2327"/>
+
+                    <HorizontalStackLayout
+                        HorizontalOptions="Center"
+                        Spacing="12">
+
+                        <Label x:Name="Star1"
+                               Text="☆"
+                               FontSize="40"
+                               TextColor="#D85C89">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnStarTapped"
+                                    CommandParameter="1"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label x:Name="Star2"
+                               Text="☆"
+                               FontSize="40"
+                               TextColor="#D85C89">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnStarTapped"
+                                    CommandParameter="2"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label x:Name="Star3"
+                               Text="☆"
+                               FontSize="40"
+                               TextColor="#D85C89">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnStarTapped"
+                                    CommandParameter="3"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label x:Name="Star4"
+                               Text="☆"
+                               FontSize="40"
+                               TextColor="#D85C89">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnStarTapped"
+                                    CommandParameter="4"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label x:Name="Star5"
+                               Text="☆"
+                               FontSize="40"
+                               TextColor="#D85C89">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnStarTapped"
+                                    CommandParameter="5"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <Label
+                        x:Name="RatingLabel"
+                        Text="Selecciona de 1 a 5 estrellas"
+                        HorizontalTextAlignment="Center"
+                        TextColor="#665B60"
+                        FontSize="13"/>
+
+                    <Label
+                        Text="Cuéntanos tu experiencia"
+                        TextColor="#2D2327"
+                        FontAttributes="Bold"/>
+
+                    <Editor
+                        x:Name="CommentEditor"
+                        Placeholder="¿Cómo te atendieron? ¿Te gustó el resultado?"
+                        AutoSize="TextChanges"
+                        HeightRequest="120"
+                        MaxLength="2000"
+                        BackgroundColor="#FFF7FA"
+                        TextColor="#2D2327"
+                        PlaceholderColor="#99848D"/>
+
+                    <Label
+                        Text="Fotografías de tu experiencia"
+                        FontAttributes="Bold"
+                        TextColor="#2D2327"
+                        FontSize="16"/>
+
+                    <Label
+                        Text="Agrega hasta 5 fotografías (JPG, PNG o WEBP, máximo 5 MB por imagen)."
+                        TextColor="#665B60"
+                        FontSize="12"/>
+
+                    <Button
+                        Text="Seleccionar fotografías"
+                        Clicked="OnSelectPhotosClicked"
+                        BackgroundColor="#FFF0F5"
+                        TextColor="#D85C89"
+                        CornerRadius="12"/>
+
+                    <Label
+                        x:Name="PhotosCountLabel"
+                        Text="Ninguna fotografía seleccionada"
+                        FontSize="12"
+                        TextColor="#665B60"/>
+
+                    <FlexLayout
+                        x:Name="PhotosPreview"
+                        Wrap="Wrap"
+                        Direction="Row"
+                        JustifyContent="Start"
+                        AlignItems="Start"/>
+
+                    <ActivityIndicator
+                        x:Name="PublishingIndicator"
+                        Color="#D85C89"
+                        IsRunning="False"
+                        IsVisible="False"/>
+
+                    <Button
+                        x:Name="PublishButton"
+                        Text="Publicar reseña"
+                        Clicked="OnPublishClicked"
+                        BackgroundColor="#D85C89"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="52"
+                        CornerRadius="14"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

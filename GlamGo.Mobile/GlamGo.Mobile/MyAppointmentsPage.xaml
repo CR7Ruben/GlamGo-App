@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.MyAppointmentsPage"
+    BackgroundColor="{StaticResource GlamGoBackground}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- ENCABEZADO -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="24,25,24,12"
+            Spacing="12">
+
+            <Button
+                Text="← Volver"
+                BackgroundColor="Transparent"
+                TextColor="{StaticResource GlamGoPink}"
+                HorizontalOptions="Start"
+                Clicked="OnBackClicked" />
+
+            <Label
+                Text="Mis citas 💗"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="{StaticResource GlamGoText}" />
+
+            <Label
+                Text="Consulta tus reservaciones y tu historial."
+                FontSize="14"
+                TextColor="{StaticResource Gray600}" />
+
+        </VerticalStackLayout>
+
+        <!-- PESTAÑAS -->
+        <Grid
+            Grid.Row="1"
+            Padding="24,8,24,14"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="10">
+
+            <Button
+                x:Name="UpcomingTabButton"
+                Grid.Column="0"
+                Text="Próximas"
+                BackgroundColor="{StaticResource GlamGoPink}"
+                TextColor="White"
+                CornerRadius="14"
+                HeightRequest="48"
+                Clicked="OnUpcomingTabClicked" />
+
+            <Button
+                x:Name="HistoryTabButton"
+                Grid.Column="1"
+                Text="Historial"
+                BackgroundColor="#FFF0F5"
+                TextColor="{StaticResource GlamGoPink}"
+                CornerRadius="14"
+                HeightRequest="48"
+                Clicked="OnHistoryTabClicked" />
+
+        </Grid>
+
+        <!-- CONTENIDO -->
+        <RefreshView
+            x:Name="CitasRefreshView"
+            Grid.Row="2"
+            Refreshing="OnRefreshing">
+
+            <ScrollView
+                x:Name="AppointmentsScrollView">
+
+                <VerticalStackLayout
+                    Padding="24,10,24,35"
+                    Spacing="18">
+
+                    <ActivityIndicator
+                        x:Name="LoadingIndicator"
+                        IsVisible="False"
+                        IsRunning="False"
+                        Color="{StaticResource GlamGoPink}"
+                        HeightRequest="45" />
+
+                    <Label
+                        x:Name="ErrorLabel"
+                        IsVisible="False"
+                        TextColor="#B94A48"
+                        FontSize="14" />
+
+                    <Button
+                        x:Name="RetryButton"
+                        Text="Volver a intentar"
+                        IsVisible="False"
+                        BackgroundColor="{StaticResource GlamGoPink}"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Clicked="OnRetryClicked" />
+
+                    <!-- PRÓXIMAS -->
+                    <VerticalStackLayout
+                        x:Name="UpcomingSection"
+                        Spacing="15">
+
+                        <Label
+                            Text="Próximas citas"
+                            FontSize="21"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource GlamGoText}" />
+
+                        <Label
+                            x:Name="EmptyUpcomingLabel"
+                            Text="Todavía no tienes próximas citas. 💗"
+                            FontSize="14"
+                            TextColor="{StaticResource Gray600}"
+                            IsVisible="False" />
+
+                        <VerticalStackLayout
+                            x:Name="UpcomingAppointmentsLayout"
+                            Spacing="15" />
+
+                    </VerticalStackLayout>
+
+                    <!-- HISTORIAL -->
+                    <VerticalStackLayout
+                        x:Name="HistorySection"
+                        IsVisible="False"
+                        Spacing="15">
+
+                        <Label
+                            Text="Historial de citas"
+                            FontSize="21"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource GlamGoText}" />
+
+                        <Label
+                            x:Name="EmptyHistoryLabel"
+                            Text="Aún no tienes citas en tu historial."
+                            FontSize="14"
+                            TextColor="{StaticResource Gray600}"
+                            IsVisible="False" />
+
+                        <VerticalStackLayout
+                            x:Name="HistoryAppointmentsLayout"
+                            Spacing="15" />
+
+                    </VerticalStackLayout>
+
+                    <!-- PAGINACIÓN -->
+                    <VerticalStackLayout
+                        x:Name="PaginationSection"
+                        IsVisible="False"
+                        Spacing="12"
+                        Margin="0,12,0,0">
+
+                        <Label
+                            x:Name="PageInfoLabel"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{StaticResource Gray600}"
+                            FontSize="13" />
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="12">
+
+                            <Button
+                                x:Name="PreviousPageButton"
+                                Grid.Column="0"
+                                Text="← Anterior"
+                                BackgroundColor="#FFF0F5"
+                                TextColor="{StaticResource GlamGoPink}"
+                                CornerRadius="12"
+                                Clicked="OnPreviousPageClicked" />
+
+                            <Button
+                                x:Name="NextPageButton"
+                                Grid.Column="1"
+                                Text="Siguiente →"
+                                BackgroundColor="{StaticResource GlamGoPink}"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="OnNextPageClicked" />
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </ScrollView>
+
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

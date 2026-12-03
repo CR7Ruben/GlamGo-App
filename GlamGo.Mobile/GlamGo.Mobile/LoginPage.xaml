@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.LoginPage"
+    BackgroundColor="#FDF3F5"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="RequisitoStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="TextColor" Value="#665B60"/>
+            <Setter Property="BackgroundColor" Value="#FFFFFF"/>
+            <Setter Property="Margin" Value="0,0,4,4"/>
+            <Setter Property="Padding" Value="5,4"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- ENCABEZADO ROSA -->
+            <VerticalStackLayout
+                BackgroundColor="#FBE3EB"
+                Spacing="0">
+
+                <VerticalStackLayout
+                    Padding="30,22,30,20"
+                    Spacing="0"
+                    MaximumWidthRequest="400"
+                    HorizontalOptions="Fill">
+
+                    <Border
+                        BackgroundColor="#FFFAFC"
+                        Stroke="#F1D6E0"
+                        StrokeShape="RoundRectangle 24"
+                        Padding="15,9"
+                        HorizontalOptions="Start">
+
+                        <HorizontalStackLayout Spacing="9">
+                            <Label
+                                Text="←"
+                                FontSize="18"
+                                TextColor="#D85C89"/>
+                            <Label
+                                Text="Volver al inicio"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="#D85C89"/>
+                        </HorizontalStackLayout>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="OnVolverClicked"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <!-- LOGO -->
+                    <VerticalStackLayout
+                        Spacing="7"
+                        HorizontalOptions="Center"
+                        Margin="0,26,0,22">
+
+                        <Grid
+                            WidthRequest="65"
+                            HeightRequest="58"
+                            HorizontalOptions="Center">
+
+                            <Path
+                                Data="M 32,27 C 16,14 25,0 32,3 C 43,8 41,19 32,27
+                                      M 32,27 C 44,13 60,20 56,31 C 51,40 41,36 32,27
+                                      M 32,27 C 46,39 37,56 31,53 C 20,49 24,36 32,27
+                                      M 32,27 C 19,39 3,33 8,23 C 13,13 24,17 32,27"
+                                Stroke="#D85C89"
+                                StrokeThickness="1.5"
+                                Fill="Transparent"/>
+                        </Grid>
+
+                        <HorizontalStackLayout
+                            Spacing="0"
+                            HorizontalOptions="Center">
+                            <Label
+                                Text="Glam"
+                                FontFamily="serif"
+                                FontSize="49"
+                                TextColor="#2D2327"/>
+                            <Label
+                                Text="Go"
+                                FontFamily="serif"
+                                FontSize="49"
+                                TextColor="#D7AC75"/>
+                            <Label
+                                Text="✦"
+                                FontSize="15"
+                                TextColor="#D85C89"
+                                VerticalOptions="Start"/>
+                        </HorizontalStackLayout>
+
+                        <Label
+                            Text="Conecta con las mejores"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#2D2327"
+                            HorizontalTextAlignment="Center"/>
+                        <Label
+                            Text="profesionales de belleza"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#2D2327"
+                            HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                    <!-- BENEFICIOS -->
+                    <VerticalStackLayout
+                        Spacing="9"
+                        HorizontalOptions="Center">
+
+                        <Grid ColumnDefinitions="22,Auto" ColumnSpacing="10">
+                            <Label
+                                Text="✓"
+                                BackgroundColor="#D85C89"
+                                TextColor="White"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                WidthRequest="20"
+                                HeightRequest="20"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center">
+                                <Label.Clip>
+                                    <EllipseGeometry
+                                        Center="10,10"
+                                        RadiusX="10"
+                                        RadiusY="10"/>
+                                </Label.Clip>
+                            </Label>
+                            <Label
+                                Grid.Column="1"
+                                Text="Reserva tu cita en minutos"
+                                FontSize="13"
+                                TextColor="#2D2327"
+                                VerticalOptions="Center"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="22,Auto" ColumnSpacing="10">
+                            <Label
+                                Text="✓"
+                                BackgroundColor="#D85C89"
+                                TextColor="White"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                WidthRequest="20"
+                                HeightRequest="20"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center">
+                                <Label.Clip>
+                                    <EllipseGeometry
+                                        Center="10,10"
+                                        RadiusX="10"
+                                        RadiusY="10"/>
+                                </Label.Clip>
+                            </Label>
+                            <Label
+                                Grid.Column="1"
+                                Text="Compara servicios y precios"
+                                FontSize="13"
+                                TextColor="#2D2327"
+                                VerticalOptions="Center"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="22,Auto" ColumnSpacing="10">
+                            <Label
+                                Text="✓"
+                                BackgroundColor="#D85C89"
+                                TextColor="White"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                WidthRequest="20"
+                                HeightRequest="20"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center">
+                                <Label.Clip>
+                                    <EllipseGeometry
+                                        Center="10,10"
+                                        RadiusX="10"
+                                        RadiusY="10"/>
+                                </Label.Clip>
+                            </Label>
+                            <Label
+                                Grid.Column="1"
+                                Text="Lee reseñas de otras clientas"
+                                FontSize="13"
+                                TextColor="#2D2327"
+                                VerticalOptions="Center"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- FONDO CLARO Y FORMULARIO -->
+            <VerticalStackLayout
+                BackgroundColor="#FDF3F5"
+                Padding="0,0,0,28"
+                Spacing="0">
+
+                <VerticalStackLayout
+                    Padding="30,20,30,0"
+                    MaximumWidthRequest="400"
+                    HorizontalOptions="Fill"
+                    Spacing="0">
+
+                    <!-- PESTAÑAS -->
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="12"
+                        Margin="0,0,0,15">
+
+                        <VerticalStackLayout Spacing="9">
+                            <Label
+                                Text="Iniciar sesión"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="#D85C89"
+                                HorizontalTextAlignment="Center"/>
+                            <BoxView
+                                Color="#D85C89"
+                                HeightRequest="2"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="9">
+                            <Label
+                                Text="Regístrate"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="#665B60"
+                                HorizontalTextAlignment="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnRegistroTapped"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <BoxView
+                                Color="Transparent"
+                                HeightRequest="2"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- TARJETA -->
+                    <Border
+                        BackgroundColor="#FFFFFF"
+                        Stroke="#F4E2E9"
+                        StrokeThickness="1"
+                        Padding="15,18"
+                        StrokeShape="RoundRectangle 18">
+
+                        <VerticalStackLayout Spacing="0">
+
+                            <!-- CORREO -->
+                            <Label
+                                Text="Correo electrónico"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="#2D2327"
+                                Margin="0,0,0,6"/>
+
+                            <Border
+                                BackgroundColor="#F5E4EA"
+                                Stroke="#EBD5DF"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="9,0">
+                                <Grid
+                                    ColumnDefinitions="25,*"
+                                    HeightRequest="46">
+
+                                    <Path
+                                        Data="M 2,5 L 22,5 L 22,19 L 2,19 Z
+                                              M 2,6 L 12,13 L 22,6"
+                                        Stroke="#2D2327"
+                                        StrokeThickness="1.7"
+                                        Fill="Transparent"
+                                        WidthRequest="20"
+                                        HeightRequest="20"
+                                        Aspect="Uniform"
+                                        VerticalOptions="Center"/>
+
+                                    <Entry
+                                        x:Name="CorreoEntry"
+                                        Grid.Column="1"
+                                        Placeholder="Ingresa tu correo"
+                                        PlaceholderColor="#A899A1"
+                                        TextColor="#2D2327"
+                                        BackgroundColor="Transparent"
+                                        Keyboard="Email"
+                                        FontSize="13"
+                                        Margin="5,0,0,0"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- CONTRASEÑA -->
+                            <Label
+                                Text="Contraseña"
+                                FontSize="13"
+                                TextColor="#665B60"
+                                Margin="0,11,0,6"/>
+
+                            <Border
+                                BackgroundColor="#F5E4EA"
+                                Stroke="#EBD5DF"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="9,0">
+                                <Grid
+                                    ColumnDefinitions="25,*,34"
+                                    HeightRequest="46">
+
+                                    <Path
+                                        Data="M 5,10 L 19,10 L 19,21 L 5,21 Z
+                                              M 8,10 L 8,7
+                                              C 8,1 16,1 16,7
+                                              L 16,10"
+                                        Stroke="#2D2327"
+                                        StrokeThickness="1.7"
+                                        Fill="Transparent"
+                                        WidthRequest="20"
+                                        HeightRequest="20"
+                                        Aspect="Uniform"
+                                        VerticalOptions="Center"/>
+
+                                    <Entry
+                                        x:Name="ContrasenaEntry"
+                                        Grid.Column="1"
+                                        Placeholder="Ingresa tu contraseña"
+                                        PlaceholderColor="#A899A1"
+                                        TextColor="#2D2327"
+                                        BackgroundColor="Transparent"
+                                        IsPassword="True"
+                                        TextChanged="OnContrasenaChanged"
+                                        FontSize="13"
+                                        Margin="5,0,0,0"/>
+
+                                    <Grid Grid.Column="2">
+                                        <Path
+                                            x:Name="OjoIcono"
+                                            Data="M 2,12 C 7,3 17,3 22,12
+                                                  C 17,21 7,21 2,12 Z
+                                                  M 12,9 A 3,3 0 1 0 12,15
+                                                  A 3,3 0 1 0 12,9"
+                                            Stroke="#665B60"
+                                            StrokeThickness="1.7"
+                                            Fill="Transparent"
+                                            WidthRequest="20"
+                                            HeightRequest="20"
+                                            Aspect="Uniform"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnMostrarContrasenaTapped"/>
+                                        </Grid.GestureRecognizers>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <!-- INDICADOR DE CONTRASEÑA -->
+                            <Border
+                                BackgroundColor="#FBF2F5"
+                                Stroke="#EBD8E0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="10"
+                                Margin="0,12,0,0">
+
+                                <VerticalStackLayout Spacing="9">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label
+                                            Text="Tu contraseña debe incluir"
+                                            FontSize="12"
+                                            FontAttributes="Bold"
+                                            TextColor="#2D2327"/>
+                                        <Label
+                                            x:Name="ContadorLabel"
+                                            Grid.Column="1"
+                                            Text="0/5"
+                                            FontSize="12"
+                                            TextColor="#D85C89"/>
+                                    </Grid>
+
+                                    <Grid
+                                        ColumnDefinitions="*,*,*,*,*"
+                                        ColumnSpacing="4">
+                                        <BoxView x:Name="Barra1"
+                                            HeightRequest="5"
+                                            CornerRadius="3"
+                                            Color="#EADBE1"/>
+                                        <BoxView x:Name="Barra2"
+                                            Grid.Column="1"
+                                            HeightRequest="5"
+                                            CornerRadius="3"
+                                            Color="#EADBE1"/>
+                                        <BoxView x:Name="Barra3"
+                                            Grid.Column="2"
+                                            HeightRequest="5"
+                                            CornerRadius="3"
+                                            Color="#EADBE1"/>
+                                        <BoxView x:Name="Barra4"
+                                            Grid.Column="3"
+                                            HeightRequest="5"
+                                            CornerRadius="3"
+                                            Color="#EADBE1"/>
+                                        <BoxView x:Name="Barra5"
+                                            Grid.Column="4"
+                                            HeightRequest="5"
+                                            CornerRadius="3"
+                                            Color="#EADBE1"/>
+                                    </Grid>
+
+                                    <FlexLayout
+                                        Direction="Row"
+                                        Wrap="Wrap">
+                                        <Label
+                                            x:Name="ReqLongitud"
+                                            Text="○ De 6 a 20 caracteres"
+                                            Style="{StaticResource RequisitoStyle}"/>
+                                        <Label
+                                            x:Name="ReqMayuscula"
+                                            Text="○ Una mayúscula"
+                                            Style="{StaticResource RequisitoStyle}"/>
+                                        <Label
+                                            x:Name="ReqMinuscula"
+                                            Text="○ Una minúscula"
+                                            Style="{StaticResource RequisitoStyle}"/>
+                                        <Label
+                                            x:Name="ReqNumero"
+                                            Text="○ Un número"
+                                            Style="{StaticResource RequisitoStyle}"/>
+                                        <Label
+                                            x:Name="ReqEspecial"
+                                            Text="○ Un carácter especial"
+                                            Style="{StaticResource RequisitoStyle}"/>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <!-- RECORDAR CORREO -->
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="6"
+                                Margin="0,12,0,0">
+                                <CheckBox
+                                    x:Name="RecordarCorreoCheck"
+                                    Color="#D85C89"
+                                    IsChecked="False"
+                                    VerticalOptions="Center"/>
+                                <Label
+                                    Grid.Column="1"
+                                    Text="Recordar mi correo"
+                                    FontSize="13"
+                                    TextColor="#2D2327"
+                                    VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Label
+                                Text="¿Olvidaste la contraseña?"
+                                FontSize="13"
+                                TextColor="#D85C89"
+                                HorizontalTextAlignment="End"
+                                Margin="0,3,0,12"/>
+
+                            <!-- ERROR -->
+                            <Border
+                                x:Name="ErrorAlert"
+                                IsVisible="False"
+                                BackgroundColor="#FFFBEB"
+                                Stroke="#E9D5A1"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="14"
+                                Margin="0,0,0,12">
+
+                                <Grid
+                                    ColumnDefinitions="25,*"
+                                    ColumnSpacing="12">
+                                    <Path
+                                        Data="M 12,2 L 23,21 L 1,21 Z
+                                              M 12,9 L 12,14
+                                              M 12,17 L 12,18"
+                                        Stroke="#B45309"
+                                        StrokeThickness="1.8"
+                                        Fill="Transparent"
+                                        WidthRequest="23"
+                                        HeightRequest="23"
+                                        VerticalOptions="Start"/>
+
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        Spacing="4">
+                                        <Label
+                                            x:Name="ErrorTitulo"
+                                            Text="No se pudo iniciar sesión"
+                                            FontSize="14"
+                                            FontAttributes="Bold"
+                                            TextColor="#92400E"/>
+                                        <Label
+                                            x:Name="ErrorMensaje"
+                                            FontSize="13"
+                                            TextColor="#92632C"
+                                            LineBreakMode="WordWrap"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+
+                            <!-- BOTÓN -->
+                            <Border
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                HeightRequest="50">
+                                <Border.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="0,0"
+                                        EndPoint="1,0">
+                                        <GradientStop
+                                            Color="#D85C89"
+                                            Offset="0"/>
+                                        <GradientStop
+                                            Color="#C44B76"
+                                            Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+
+                                <Button
+                                    Text="Iniciar sesión"
+                                    Clicked="OnLoginClicked"
+                                    BackgroundColor="Transparent"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="16"/>
+                            </Border>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label
+                        Text="Tus datos están protegidos"
+                        FontSize="12"
+                        TextColor="#665B60"
+                        HorizontalTextAlignment="Center"
+                        Margin="0,16,0,0"/>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

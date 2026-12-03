@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.HomePage"
+    BackgroundColor="#FDF3F5"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+
+        <Style x:Key="TituloSeccion" TargetType="Label">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#2D2327"/>
+        </Style>
+
+        <Style x:Key="TextoNavegacion" TargetType="Label">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="TextColor" Value="#665B60"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- CONTENIDO DESPLAZABLE -->
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Spacing="0">
+
+                <!-- ENCABEZADO -->
+                <Border
+                    BackgroundColor="#FBE3EB"
+                    StrokeThickness="0"
+                    Padding="24,25,24,26">
+
+                    <VerticalStackLayout
+                        Spacing="0"
+                        MaximumWidthRequest="430"
+                        HorizontalOptions="Fill">
+
+                        <Grid
+                            ColumnDefinitions="*,Auto,Auto,Auto"
+                            ColumnSpacing="8">
+
+                            <!-- LOGO -->
+                            <HorizontalStackLayout
+                                Grid.Column="0"
+                                VerticalOptions="Center"
+                                Spacing="0">
+
+                                <Label
+                                    Text="Glam"
+                                    FontFamily="serif"
+                                    FontSize="31"
+                                    TextColor="#2D2327"/>
+
+                                <Label
+                                    Text="Go"
+                                    FontFamily="serif"
+                                    FontSize="31"
+                                    TextColor="#D85C89"/>
+
+                            </HorizontalStackLayout>
+
+                            
+                    <!-- FAVORITOS: CORAZÓN VECTORIAL -->
+                        <Border
+                            Grid.Column="1"
+                            WidthRequest="42"
+                            HeightRequest="42"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14">
+
+                                <Grid BackgroundColor="Transparent">
+
+                        <Path
+                            Data="M 12,21.35 L 10.55,20.03 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 C 9.24,3 10.91,3.81 12,5.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 C 22,12.28 18.6,15.36 13.45,20.04 Z"
+                            Fill="Transparent"
+                            Stroke="#D85C89"
+                            StrokeThickness="1.7"
+                            StrokeLineJoin="Round"
+                            WidthRequest="25"
+                            HeightRequest="25"
+                            Aspect="Uniform"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            InputTransparent="True"/>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                    Tapped="OnFavoritesHeaderTapped"/>
+                                </Grid.GestureRecognizers>
+
+                            </Grid>
+                        </Border>
+
+
+                            <!-- NOTIFICACIONES -->
+                            <Button
+                                Grid.Column="2"
+                                Text="♧"
+                                FontSize="22"
+                                WidthRequest="42"
+                                HeightRequest="42"
+                                CornerRadius="14"
+                                Padding="0"
+                                BackgroundColor="White"
+                                TextColor="#D85C89"
+                                Clicked="OnNotificationsClicked"/>
+
+                            <!-- PERFIL -->
+                            <Button
+                                Grid.Column="3"
+                                Text="♙"
+                                FontSize="23"
+                                WidthRequest="42"
+                                HeightRequest="42"
+                                CornerRadius="14"
+                                Padding="0"
+                                BackgroundColor="#F5E4EA"
+                                TextColor="#D85C89"
+                                Clicked="OnProfileClicked"/>
+
+                        </Grid>
+
+                        <!-- BIENVENIDA -->
+                        <Label
+                            Text="TU ESPACIO DE BELLEZA"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            CharacterSpacing="2"
+                            TextColor="#D85C89"
+                            Margin="0,25,0,8"/>
+
+                        <Label
+                            Text="¿Qué te gustaría"
+                            FontSize="27"
+                            FontAttributes="Bold"
+                            TextColor="#2D2327"/>
+
+                        <Label
+                            Text="hacerte hoy?"
+                            FontSize="27"
+                            FontAttributes="Bold"
+                            TextColor="#2D2327"/>
+
+                        <Label
+                            Text="Descubre profesionales y encuentra tu próximo momento de belleza."
+                            FontSize="13"
+                            TextColor="#665B60"
+                            Margin="0,9,0,20"/>
+
+                        <!-- BUSCADOR -->
+                        <Border
+                            BackgroundColor="White"
+                            Stroke="#EED9E2"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 15"
+                            Padding="14,0">
+
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="10"
+                                HeightRequest="52">
+
+                                <Label
+                                    Text="⌕"
+                                    FontSize="27"
+                                    TextColor="#D85C89"
+                                    VerticalOptions="Center"/>
+
+                                <Entry
+                                    x:Name="SearchEntry"
+                                    Grid.Column="1"
+                                    Placeholder="Buscar salones o servicios..."
+                                    PlaceholderColor="#9C8C94"
+                                    TextColor="#2D2327"
+                                    BackgroundColor="Transparent"
+                                    FontSize="13"
+                                    ClearButtonVisibility="WhileEditing"
+                                    TextChanged="OnSearchTextChanged"/>
+
+                            </Grid>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- CONTENIDO PRINCIPAL -->
+                <VerticalStackLayout
+                    Padding="24,25,24,30"
+                    Spacing="0"
+                    MaximumWidthRequest="430"
+                    HorizontalOptions="Fill">
+
+                    <!-- CATEGORÍAS -->
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        Margin="0,0,0,16">
+
+                        <Label
+                            Text="Explora por categoría"
+                            Style="{StaticResource TituloSeccion}"/>
+
+                        <Label
+                            Grid.Column="1"
+                            Text="Ver todas"
+                            TextColor="#D85C89"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnExploreTapped"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+                    </Grid>
+
+                    <!-- ICONOS DE CATEGORÍAS -->
+                    <Grid
+                        ColumnDefinitions="*,*,*,*"
+                        ColumnSpacing="8">
+
+                        <!-- UÑAS -->
+                        <VerticalStackLayout
+                            Grid.Column="0"
+                            Spacing="7">
+
+                            <Border
+                                BackgroundColor="#F5E4EA"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                HeightRequest="65">
+
+                                <Label
+                                    Text="💅"
+                                    FontSize="27"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnCategoryTapped"
+                                        CommandParameter="Uñas"/>
+                                </Border.GestureRecognizers>
+
+                            </Border>
+
+                            <Label
+                                Text="Uñas"
+                                FontSize="12"
+                                TextColor="#2D2327"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                        <!-- CABELLO -->
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="7">
+
+                            <Border
+                                BackgroundColor="#F5E4EA"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                HeightRequest="65">
+
+                                <Label
+                                    Text="✂"
+                                    FontSize="29"
+                                    TextColor="#D85C89"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnCategoryTapped"
+                                        CommandParameter="Cabello"/>
+                                </Border.GestureRecognizers>
+
+                            </Border>
+
+                            <Label
+                                Text="Cabello"
+                                FontSize="12"
+                                TextColor="#2D2327"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                        <!-- FACIAL -->
+                        <VerticalStackLayout
+                            Grid.Column="2"
+                            Spacing="7">
+
+                            <Border
+                                BackgroundColor="#F5E4EA"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                HeightRequest="65">
+
+                                <Label
+                                    Text="✧"
+                                    FontSize="31"
+                                    TextColor="#D85C89"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnCategoryTapped"
+                                        CommandParameter="Facial"/>
+                                </Border.GestureRecognizers>
+
+                            </Border>
+
+                            <Label
+                                Text="Facial"
+                                FontSize="12"
+                                TextColor="#2D2327"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                        <!-- MAQUILLAJE -->
+                        <VerticalStackLayout
+                            Grid.Column="3"
+                            Spacing="7">
+
+                            <Border
+                                BackgroundColor="#F5E4EA"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                HeightRequest="65">
+
+                                <Label
+                                    Text="✿"
+                                    FontSize="30"
+                                    TextColor="#D85C89"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnCategoryTapped"
+                                        CommandParameter="Maquillaje"/>
+                                </Border.GestureRecognizers>
+
+                            </Border>
+
+                            <Label
+                                Text="Maquillaje"
+                                FontSize="12"
+                                TextColor="#2D2327"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <!-- BANNER -->
+                    <Border
+                        BackgroundColor="#F5E4EA"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        Margin="0,27,0,27"
+                        Padding="18">
+
+                        <Grid ColumnDefinitions="*,55">
+
+                            <VerticalStackLayout Spacing="7">
+
+                                <Label
+                                    Text="TU MOMENTO ES AHORA"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    CharacterSpacing="1"
+                                    TextColor="#D85C89"/>
+
+                                <Label
+                                    Text="Un espacio para consentirte"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="#2D2327"/>
+
+                                <Label
+                                    Text="Explora servicios y encuentra lo que necesitas."
+                                    FontSize="12"
+                                    TextColor="#665B60"/>
+
+                            </VerticalStackLayout>
+
+                            <Label
+                                Grid.Column="1"
+                                Text="✧"
+                                FontSize="47"
+                                TextColor="#D85C89"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                        </Grid>
+                    </Border>
+
+                    <!-- TÍTULO DE SALONES -->
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        Margin="0,0,0,15">
+
+                        <Label
+                            Text="Descubre salones"
+                            Style="{StaticResource TituloSeccion}"/>
+
+                        <Label
+                            Grid.Column="1"
+                            Text="Ver más"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="#D85C89"
+                            VerticalOptions="Center">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnExploreTapped"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                    </Grid>
+
+                    <!-- RESULTADOS -->
+                    <Label
+                        x:Name="SearchStatusLabel"
+                        FontSize="12"
+                        TextColor="#665B60"
+                        IsVisible="False"
+                        Margin="0,0,0,12"/>
+
+                    <!-- INDICADOR DE CARGA -->
+                    <ActivityIndicator
+                        x:Name="LoadingIndicator"
+                        Color="#D85C89"
+                        IsVisible="False"
+                        IsRunning="False"
+                        HeightRequest="42"/>
+
+                    <!-- LISTA DE NEGOCIOS -->
+                    <VerticalStackLayout
+                        x:Name="BusinessList"
+                        Spacing="14"
+                        IsVisible="False"
+                        BindableLayout.ItemsSource="{Binding Negocios}">
+
+                        <BindableLayout.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border
+                                    BackgroundColor="White"
+                                    Stroke="#F0DEE5"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 18"
+                                    Padding="0">
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <!-- FOTO DEL NEGOCIO -->
+                                        <Grid
+                                            HeightRequest="155"
+                                            BackgroundColor="#F5E4EA"
+                                            IsClippedToBounds="True">
+
+                                            <Image
+                                                Source="{Binding PortadaUrl}"
+                                                Aspect="AspectFill"
+                                                IsVisible="{Binding TienePortada}"/>
+
+                                            <!-- CUANDO NO HAY FOTO -->
+                                            <Label
+                                                Text="GlamGo"
+                                                FontFamily="serif"
+                                                FontSize="24"
+                                                TextColor="#D85C89"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center"
+                                                IsVisible="{Binding SinPortada}"/>
+
+                                            <!-- CORAZÓN VECTORIAL -->
+                                            <Grid
+                                                WidthRequest="46"
+                                                HeightRequest="46"
+                                                Margin="0,8,8,0"
+                                                HorizontalOptions="End"
+                                                VerticalOptions="Start"
+                                                BackgroundColor="Transparent">
+
+                                                <!-- CORAZÓN DE CONTORNO -->
+                                                <Path
+                                                    Data="M 12,21.35 L 10.55,20.03 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 C 9.24,3 10.91,3.81 12,5.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 C 22,12.28 18.6,15.36 13.45,20.04 Z"
+                                                    Fill="{Binding ColorCorazon}"
+                                                    Stroke="#D85C89"
+                                                    StrokeThickness="1.7"
+                                                    StrokeLineJoin="Round"
+                                                    WidthRequest="27"
+                                                    HeightRequest="27"
+                                                    Aspect="Uniform"
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center"
+                                                    InputTransparent="True"/>
+
+                                                <!-- TOCAR CORAZÓN -->
+                                                <Grid.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Tapped="OnFavoriteHeartTapped"
+                                                        CommandParameter="{Binding Id}"/>
+                                                </Grid.GestureRecognizers>
+
+                                            </Grid>
+
+                                        </Grid>
+
+                                        <!-- INFORMACIÓN DEL SALÓN -->
+                                        <VerticalStackLayout
+                                            Padding="16"
+                                            Spacing="9">
+
+                                            <Label
+                                                Text="{Binding Nombre}"
+                                                FontSize="18"
+                                                FontAttributes="Bold"
+                                                TextColor="#2D2327"/>
+
+                                            <Label
+                                                Text="{Binding DescripcionVisible}"
+                                                FontSize="12"
+                                                MaxLines="2"
+                                                LineBreakMode="TailTruncation"
+                                                TextColor="#665B60"/>
+
+                                            <Label
+                                                Text="{Binding UbicacionVisible}"
+                                                FontSize="12"
+                                                TextColor="#D85C89"/>
+
+                                            <!-- VER SERVICIOS -->
+                                            <Button
+                                                Text="Ver servicios"
+                                                BackgroundColor="#D85C89"
+                                                TextColor="White"
+                                                CornerRadius="12"
+                                                HeightRequest="44"
+                                                CommandParameter="{Binding Id}"
+                                                Clicked="OnViewServicesClicked"/>
+
+                                        </VerticalStackLayout>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </BindableLayout.ItemTemplate>
+
+                    </VerticalStackLayout>
+
+                    <!-- SIN RESULTADOS -->
+                    <Border
+                        x:Name="EmptySalonsCard"
+                        BackgroundColor="White"
+                        Stroke="#F0DEE5"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="22,28">
+
+                        <VerticalStackLayout
+                            Spacing="12"
+                            HorizontalOptions="Center">
+
+                            <Label
+                                Text="✧"
+                                FontSize="39"
+                                TextColor="#D85C89"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                x:Name="EmptyTitleLabel"
+                                Text="Próximamente, salones para ti"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#2D2327"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                x:Name="EmptyDescriptionLabel"
+                                Text="Aquí aparecerán los negocios disponibles."
+                                FontSize="13"
+                                TextColor="#665B60"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="White"
+            Stroke="#F0DEE5"
+            StrokeThickness="1"
+            Padding="12,11,12,13">
+
+            <Grid ColumnDefinitions="*,*,*,*">
+
+                <!-- INICIO -->
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="4"
+                    HorizontalOptions="Center">
+
+                    <Label
+                        Text="⌂"
+                        FontSize="26"
+                        TextColor="#D85C89"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Inicio"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        TextColor="#D85C89"
+                        HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+                <!-- EXPLORAR -->
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="4"
+                    HorizontalOptions="Center">
+
+                    <Label
+                        Text="⌕"
+                        FontSize="26"
+                        TextColor="#665B60"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Explorar"
+                        Style="{StaticResource TextoNavegacion}"/>
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Tapped="OnExploreTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                </VerticalStackLayout>
+
+                <!-- MIS CITAS -->
+                <VerticalStackLayout
+                    Grid.Column="2"
+                    Spacing="4"
+                    HorizontalOptions="Center">
+
+                    <Label
+                        Text="▦"
+                        FontSize="25"
+                        TextColor="#665B60"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Mis citas"
+                        Style="{StaticResource TextoNavegacion}"/>
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Tapped="OnMyAppointmentsTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                </VerticalStackLayout>
+
+                <!-- PERFIL -->
+                <VerticalStackLayout
+                    Grid.Column="3"
+                    Spacing="4"
+                    HorizontalOptions="Center">
+
+                    <Label
+                        Text="♙"
+                        FontSize="25"
+                        TextColor="#665B60"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Perfil"
+                        Style="{StaticResource TextoNavegacion}"/>
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Tapped="OnProfileTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</ContentPage>

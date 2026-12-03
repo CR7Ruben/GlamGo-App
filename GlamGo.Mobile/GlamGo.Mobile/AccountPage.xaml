@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.AccountPage"
+    BackgroundColor="#FDF3F5"
+    Title="Mi cuenta">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="22,30"
+            Spacing="16">
+
+            <Label
+                Text="Mi cuenta"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="#4A3440"/>
+
+            <Label
+                Text="Administra tu perfil y actividad en GlamGo"
+                FontSize="14"
+                TextColor="#8B7580"/>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F2DCE5"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="🌸 Bienvenida a GlamGo"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#4A3440"/>
+
+                    <Label
+                        Text="Tu espacio personal"
+                        FontSize="14"
+                        TextColor="#8B7580"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="MI INFORMACIÓN"
+                FontSize="12"
+                FontAttributes="Bold"
+                TextColor="#D85C89"
+                Margin="0,12,0,0"/>
+
+            <Button
+                Text="👤  Mi perfil                  ›"
+                Clicked="OnProfileClicked"
+                BackgroundColor="White"
+                TextColor="#4A3440"
+                CornerRadius="14"
+                HeightRequest="58"/>
+
+            <Button
+                Text="⭐  Mis reseñas             ›"
+                Clicked="OnReviewsClicked"
+                BackgroundColor="White"
+                TextColor="#4A3440"
+                CornerRadius="14"
+                HeightRequest="58"/>
+
+            <Button
+                Text="📅  Mis citas                  ›"
+                Clicked="OnAppointmentsClicked"
+                BackgroundColor="White"
+                TextColor="#4A3440"
+                CornerRadius="14"
+                HeightRequest="58"/>
+
+            <Button
+                Text="❤️  Mis favoritos            ›"
+                Clicked="OnFavoritesClicked"
+                BackgroundColor="White"
+                TextColor="#4A3440"
+                CornerRadius="14"
+                HeightRequest="58"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

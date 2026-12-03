@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GlamGo.Mobile.MainPage"
+    BackgroundColor="{StaticResource GlamGoBackground}"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="28,55,28,35"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <!-- Nombre de la aplicación -->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="0">
+
+                <Label
+                    Text="Glam"
+                    FontSize="42"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource GlamGoText}" />
+
+                <Label
+                    Text="Go"
+                    FontSize="42"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource GlamGoGold}" />
+
+            </HorizontalStackLayout>
+
+            <!-- Decoración -->
+            <Label
+                Text="✦"
+                FontSize="58"
+                TextColor="{StaticResource GlamGoPink}"
+                HorizontalTextAlignment="Center"
+                Margin="0,35,0,0" />
+
+            <!-- Título principal -->
+            <Label
+                Text="Tu belleza, nuestra prioridad"
+                Style="{StaticResource GlamGoTitleStyle}"
+                FontSize="32"
+                Margin="0,5,0,0" />
+
+            <!-- Descripción -->
+            <Label
+                Text="Descubre salones de belleza, encuentra tus servicios favoritos y reserva tu próxima cita de forma fácil y rápida."
+                FontSize="16"
+                TextColor="{StaticResource Gray600}"
+                HorizontalTextAlignment="Center"
+                LineHeight="1.5"
+                Margin="0,0,0,25" />
+
+            <!-- Botón para iniciar sesión -->
+            <Button
+                Text="Iniciar sesión"
+                BackgroundColor="{StaticResource GlamGoPink}"
+                TextColor="White"
+                HeightRequest="54"
+                Clicked="OnLoginClicked" />
+
+            <!-- Botón para registrarse -->
+            <Button
+                Text="Crear una cuenta"
+                BackgroundColor="{StaticResource GlamGoLightPink}"
+                TextColor="{StaticResource GlamGoPink}"
+                HeightRequest="54"
+                Clicked="OnRegisterClicked" />
+
+            <!-- Mensaje inferior -->
+            <Label
+                Text="Tu momento de brillar comienza aquí ✨"
+                FontSize="13"
+                TextColor="{StaticResource Gray500}"
+                HorizontalTextAlignment="Center"
+                Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:GlamGo.Mobile.Models"
+    x:Class="GlamGo.Mobile.MyReviewsPage"
+    BackgroundColor="#FDF3F5"
+    Shell.NavBarIsVisible="False"
+    Title="Mis reseñas">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ENCABEZADO -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="24,24,24,12"
+            Spacing="12">
+
+            <Label
+                Text="← Volver"
+                TextColor="#D85C89"
+                FontSize="15"
+                FontAttributes="Bold">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnBackTapped"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+
+            <Label
+                Text="Mis reseñas"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="#4A3440"/>
+
+            <Label
+                Text="Tus experiencias y opiniones en GlamGo"
+                FontSize="14"
+                TextColor="#8B7580"/>
+
+            <Label
+                x:Name="ReviewsCountLabel"
+                Text="Cargando reseñas..."
+                FontSize="13"
+                FontAttributes="Bold"
+                TextColor="#D85C89"/>
+
+        </VerticalStackLayout>
+
+        <!-- CONTENIDO -->
+        <Grid Grid.Row="1">
+
+            <RefreshView
+                x:Name="ReviewsRefreshView"
+                Refreshing="OnRefreshing">
+
+                <CollectionView
+                    x:Name="ReviewsCollection"
+                    SelectionMode="None"
+                    Margin="16,0"
+                    ItemsSource="{Binding Resenas}">
+
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout
+                            Padding="25,70"
+                            Spacing="15"
+                            HorizontalOptions="Center">
+
+                            <Label
+                                Text="⭐"
+                                FontSize="54"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                Text="Aún no tienes reseñas"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#4A3440"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                Text="Cuando califiques un servicio, tu reseña aparecerá aquí."
+                                FontSize="14"
+                                TextColor="#8B7580"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate x:DataType="models:MyReview">
+
+                            <Border
+                                BackgroundColor="White"
+                                Stroke="#F2DCE5"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 20"
+                                Padding="18"
+                                Margin="0,8,0,12">
+
+                                <VerticalStackLayout Spacing="12">
+
+                                    <!-- NEGOCIO -->
+                                    <Label
+                                        Text="{Binding NombreNegocio}"
+                                        FontSize="19"
+                                        FontAttributes="Bold"
+                                        TextColor="#4A3440"/>
+
+                                    <!-- CALIFICACIÓN -->
+                                    <HorizontalStackLayout Spacing="10">
+
+                                        <Label
+                                            Text="{Binding Estrellas}"
+                                            FontSize="23"
+                                            TextColor="#D85C89"/>
+
+                                        <Label
+                                            Text="{Binding FechaTexto}"
+                                            FontSize="12"
+                                            TextColor="#8B7580"
+                                            VerticalTextAlignment="Center"/>
+
+                                    </HorizontalStackLayout>
+
+                                    <!-- COMENTARIO -->
+                                    <Label
+                                        Text="{Binding Comentario}"
+                                        FontSize="14"
+                                        TextColor="#665B60"
+                                        LineBreakMode="WordWrap"
+                                        IsVisible="{Binding TieneComentario}"/>
+
+                                    <!-- FOTOGRAFÍAS -->
+                                    <VerticalStackLayout
+                                        Spacing="8"
+                                        IsVisible="{Binding TieneFotos}">
+
+                                        <Label
+                                            Text="Fotografías de tu experiencia"
+                                            FontSize="13"
+                                            FontAttributes="Bold"
+                                            TextColor="#4A3440"/>
+
+                                        <ScrollView
+                                            Orientation="Horizontal"
+                                            HorizontalScrollBarVisibility="Never">
+
+                                            <HorizontalStackLayout
+                                                Spacing="10"
+                                                BindableLayout.ItemsSource="{Binding Fotos}">
+
+                                                <BindableLayout.ItemTemplate>
+
+                                                    <DataTemplate
+                                                        x:DataType="models:MyReviewPhoto">
+
+                                                        <Border
+                                                            Stroke="#F2DCE5"
+                                                            StrokeShape="RoundRectangle 12"
+                                                            WidthRequest="110"
+                                                            HeightRequest="110">
+
+                                                            <Image
+                                                                Source="{Binding ImagenUrl}"
+                                                                Aspect="AspectFill"
+                                                                WidthRequest="110"
+                                                                HeightRequest="110"/>
+
+                                                        </Border>
+
+                                                    </DataTemplate>
+
+                                                </BindableLayout.ItemTemplate>
+
+                                            </HorizontalStackLayout>
+
+                                        </ScrollView>
+
+                                    </VerticalStackLayout>
+
+                                    <!-- RESPUESTA DEL NEGOCIO -->
+                                    <Border
+                                        BackgroundColor="#FFF0F5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="14"
+                                        IsVisible="{Binding TieneRespuesta}">
+
+                                        <VerticalStackLayout Spacing="7">
+
+                                            <Label
+                                                Text="💬 Respuesta del negocio"
+                                                FontSize="13"
+                                                FontAttributes="Bold"
+                                                TextColor="#D85C89"/>
+
+                                            <Label
+                                                Text="{Binding Respuesta}"
+                                                FontSize="13"
+                                                TextColor="#4A3440"
+                                                LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                    <!-- VISIBILIDAD -->
+                                    <Label
+                                        Text="{Binding EstadoVisibilidad}"
+                                        FontSize="12"
+                                        TextColor="#8B7580"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </RefreshView>
+
+            <!-- INDICADOR DE CARGA -->
+            <VerticalStackLayout
+                x:Name="LoadingLayout"
+                IsVisible="False"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="12">
+
+                <ActivityIndicator
+                    x:Name="LoadingIndicator"
+                    IsRunning="False"
+                    Color="#D85C89"
+                    WidthRequest="45"
+                    HeightRequest="45"/>
+
+                <Label
+                    Text="Cargando tus reseñas..."
+                    FontSize="14"
+                    TextColor="#8B7580"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

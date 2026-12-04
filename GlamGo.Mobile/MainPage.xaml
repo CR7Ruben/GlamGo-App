@@ -3,7 +3,9 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:GlamGo.Mobile.ViewModels"
     x:Class="GlamGo.Mobile.MainPage"
+    x:DataType="viewModels:MainViewModel"
     BackgroundColor="{StaticResource GlamGoBackground}"
     Shell.NavBarIsVisible="False">
 
@@ -14,7 +16,7 @@
             Spacing="25"
             VerticalOptions="Center">
 
-            <!-- Nombre de la aplicación -->
+            <!-- NOMBRE DE LA APLICACIÓN -->
             <HorizontalStackLayout
                 HorizontalOptions="Center"
                 Spacing="0">
@@ -33,7 +35,7 @@
 
             </HorizontalStackLayout>
 
-            <!-- Decoración -->
+            <!-- DECORACIÓN -->
             <Label
                 Text="✦"
                 FontSize="58"
@@ -41,14 +43,14 @@
                 HorizontalTextAlignment="Center"
                 Margin="0,35,0,0" />
 
-            <!-- Título principal -->
+            <!-- TÍTULO PRINCIPAL -->
             <Label
                 Text="Tu belleza, nuestra prioridad"
                 Style="{StaticResource GlamGoTitleStyle}"
                 FontSize="32"
                 Margin="0,5,0,0" />
 
-            <!-- Descripción -->
+            <!-- DESCRIPCIÓN -->
             <Label
                 Text="Descubre salones de belleza, encuentra tus servicios favoritos y reserva tu próxima cita de forma fácil y rápida."
                 FontSize="16"
@@ -57,23 +59,23 @@
                 LineHeight="1.5"
                 Margin="0,0,0,25" />
 
-            <!-- Botón para iniciar sesión -->
+            <!-- BOTÓN INICIAR SESIÓN -->
             <Button
                 Text="Iniciar sesión"
                 BackgroundColor="{StaticResource GlamGoPink}"
                 TextColor="White"
                 HeightRequest="54"
-                Clicked="OnLoginClicked" />
+                Command="{Binding IrALoginCommand}" />
 
-            <!-- Botón para registrarse -->
+            <!-- BOTÓN CREAR CUENTA -->
             <Button
                 Text="Crear una cuenta"
                 BackgroundColor="{StaticResource GlamGoLightPink}"
                 TextColor="{StaticResource GlamGoPink}"
                 HeightRequest="54"
-                Clicked="OnRegisterClicked" />
+                Command="{Binding IrARegistroCommand}" />
 
-            <!-- Mensaje inferior -->
+            <!-- MENSAJE INFERIOR -->
             <Label
                 Text="Tu momento de brillar comienza aquí ✨"
                 FontSize="13"

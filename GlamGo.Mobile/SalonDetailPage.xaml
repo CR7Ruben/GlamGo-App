@@ -1,26 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:GlamGo.Mobile.ViewModels"
+    xmlns:models="clr-namespace:GlamGo.Mobile.Models"
     x:Class="GlamGo.Mobile.SalonDetailPage"
+    x:DataType="viewModels:SalonDetailViewModel"
     BackgroundColor="#FDF3F5"
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="*,Auto">
 
+        <!-- ================================= -->
         <!-- CONTENIDO -->
+        <!-- ================================= -->
+
         <ScrollView Grid.Row="0">
 
             <VerticalStackLayout
                 Spacing="0"
                 Padding="0,0,0,25">
 
+                <!-- ================================= -->
                 <!-- ENCABEZADO -->
+                <!-- ================================= -->
+
                 <Grid
                     BackgroundColor="#FBE3EB"
                     Padding="24,22,24,24">
 
                     <VerticalStackLayout Spacing="15">
+
+                        <!-- VOLVER -->
 
                         <Label
                             Text="← Volver"
@@ -29,11 +41,15 @@
                             TextColor="#D85C89">
 
                             <Label.GestureRecognizers>
+
                                 <TapGestureRecognizer
-                                    Tapped="OnBackTapped"/>
+                                    Command="{Binding VolverCommand}"/>
+
                             </Label.GestureRecognizers>
 
                         </Label>
+
+                        <!-- MARCA -->
 
                         <Label
                             Text="GLAMGO"
@@ -42,50 +58,65 @@
                             CharacterSpacing="2"
                             TextColor="#D85C89"/>
 
+                        <!-- NOMBRE DEL SALÓN -->
+
                         <Label
-                            x:Name="SalonNameLabel"
-                            Text="Cargando negocio..."
+                            Text="{Binding NombreSalon}"
                             FontSize="28"
                             FontAttributes="Bold"
                             TextColor="#2D2327"/>
 
+                        <!-- DESCRIPCIÓN -->
+
                         <Label
-                            x:Name="SalonDescriptionLabel"
-                            Text=""
+                            Text="{Binding DescripcionSalon}"
                             FontSize="14"
                             TextColor="#665B60"
-                            LineBreakMode="WordWrap"/>
+                            LineBreakMode="WordWrap"
+                            IsVisible="{Binding MostrarDescripcionSalon}"/>
 
                     </VerticalStackLayout>
+
                 </Grid>
 
+                <!-- ================================= -->
                 <!-- IMAGEN DEL NEGOCIO -->
+                <!-- ================================= -->
+
                 <Grid
                     HeightRequest="200"
                     BackgroundColor="#F5E4EA">
 
                     <Image
-                        x:Name="SalonImage"
+                        Source="{Binding ImagenSalonUrl}"
                         Aspect="AspectFill"
-                        IsVisible="False"/>
+                        IsVisible="{Binding MostrarImagenSalon}"/>
+
+                    <!-- IMAGEN PREDETERMINADA -->
 
                     <Label
-                        x:Name="ImagePlaceholder"
                         Text="GlamGo ✦"
                         FontFamily="serif"
                         FontSize="30"
                         TextColor="#D85C89"
                         HorizontalOptions="Center"
-                        VerticalOptions="Center"/>
+                        VerticalOptions="Center"
+                        IsVisible="{Binding MostrarImagenPlaceholder}"/>
 
                 </Grid>
 
+                <!-- ================================= -->
                 <!-- INFORMACIÓN Y SERVICIOS -->
+                <!-- ================================= -->
+
                 <VerticalStackLayout
                     Padding="24,24,24,0"
                     Spacing="18">
 
+                    <!-- ================================= -->
                     <!-- INFORMACIÓN DEL SALÓN -->
+                    <!-- ================================= -->
+
                     <Border
                         BackgroundColor="#FFFFFF"
                         Stroke="#F0DEE5"
@@ -101,24 +132,30 @@
                                 FontAttributes="Bold"
                                 TextColor="#2D2327"/>
 
-                            <Label
-                                x:Name="SalonLocationLabel"
-                                Text=""
-                                FontSize="13"
-                                TextColor="#665B60"
-                                IsVisible="False"/>
+                            <!-- UBICACIÓN -->
 
                             <Label
-                                x:Name="SalonPhoneLabel"
-                                Text=""
+                                Text="{Binding UbicacionSalon}"
                                 FontSize="13"
                                 TextColor="#665B60"
-                                IsVisible="False"/>
+                                IsVisible="{Binding MostrarUbicacionSalon}"/>
+
+                            <!-- TELÉFONO -->
+
+                            <Label
+                                Text="{Binding TelefonoSalon}"
+                                FontSize="13"
+                                TextColor="#665B60"
+                                IsVisible="{Binding MostrarTelefonoSalon}"/>
 
                         </VerticalStackLayout>
+
                     </Border>
 
+                    <!-- ================================= -->
                     <!-- TÍTULO DE SERVICIOS -->
+                    <!-- ================================= -->
+
                     <Grid ColumnDefinitions="*,Auto">
 
                         <Label
@@ -128,63 +165,68 @@
                             TextColor="#2D2327"/>
 
                         <Label
-                            x:Name="ServicesCountLabel"
                             Grid.Column="1"
-                            Text=""
+                            Text="{Binding CantidadServicios}"
                             FontSize="12"
                             TextColor="#D85C89"
                             VerticalOptions="Center"/>
 
                     </Grid>
 
-                    <!-- CARGANDO -->
+                    <!-- ================================= -->
+                    <!-- INDICADOR DE CARGA -->
+                    <!-- ================================= -->
+
                     <ActivityIndicator
-                        x:Name="LoadingIndicator"
-                        IsVisible="False"
-                        IsRunning="False"
+                        IsVisible="{Binding Cargando}"
+                        IsRunning="{Binding Cargando}"
                         Color="#D85C89"
                         HeightRequest="45"/>
 
+                    <!-- ================================= -->
                     <!-- MENSAJE SIN SERVICIOS -->
+                    <!-- ================================= -->
+
                     <Border
-                        x:Name="EmptyServicesCard"
                         BackgroundColor="#FFFFFF"
                         Stroke="#F0DEE5"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 18"
                         Padding="22"
-                        IsVisible="False">
+                        IsVisible="{Binding MostrarVacio}">
 
                         <VerticalStackLayout Spacing="10">
 
                             <Label
-                                x:Name="EmptyServicesTitle"
-                                Text="No hay servicios disponibles"
+                                Text="{Binding TituloVacio}"
                                 FontSize="16"
                                 FontAttributes="Bold"
                                 TextColor="#2D2327"
                                 HorizontalTextAlignment="Center"/>
 
                             <Label
-                                x:Name="EmptyServicesDescription"
-                                Text="Este negocio todavía no tiene servicios publicados."
+                                Text="{Binding DescripcionVacio}"
                                 FontSize="13"
                                 TextColor="#665B60"
                                 HorizontalTextAlignment="Center"/>
 
                         </VerticalStackLayout>
+
                     </Border>
 
+                    <!-- ================================= -->
                     <!-- LISTA DE SERVICIOS REALES -->
+                    <!-- ================================= -->
+
                     <VerticalStackLayout
-                        x:Name="ServicesList"
                         Spacing="12"
-                        IsVisible="False"
+                        IsVisible="{Binding MostrarServicios}"
                         BindableLayout.ItemsSource="{Binding Servicios}">
 
                         <BindableLayout.ItemTemplate>
 
-                            <DataTemplate>
+                            <DataTemplate
+                                x:DataType="models:ServicioSalon">
 
                                 <Border
                                     BackgroundColor="#FFFFFF"
@@ -200,6 +242,7 @@
                                         RowSpacing="8">
 
                                         <!-- NOMBRE -->
+
                                         <Label
                                             Grid.Row="0"
                                             Grid.Column="0"
@@ -210,6 +253,7 @@
                                             LineBreakMode="WordWrap"/>
 
                                         <!-- PRECIO -->
+
                                         <Label
                                             Grid.Row="0"
                                             Grid.Column="1"
@@ -220,6 +264,7 @@
                                             VerticalOptions="Start"/>
 
                                         <!-- DURACIÓN -->
+
                                         <Label
                                             Grid.Row="1"
                                             Grid.ColumnSpan="2"
@@ -228,6 +273,7 @@
                                             TextColor="#665B60"/>
 
                                         <!-- DESCRIPCIÓN -->
+
                                         <Label
                                             Grid.Row="2"
                                             Grid.ColumnSpan="2"
@@ -237,7 +283,10 @@
                                             IsVisible="{Binding TieneDescripcion}"
                                             LineBreakMode="WordWrap"/>
 
-                                        <!-- BOTÓN RESERVAR SERVICIO -->
+                                        <!-- ================================= -->
+                                        <!-- SELECCIONAR SERVICIO -->
+                                        <!-- ================================= -->
+
                                         <Button
                                             Grid.Row="3"
                                             Grid.ColumnSpan="2"
@@ -247,23 +296,29 @@
                                             FontAttributes="Bold"
                                             CornerRadius="12"
                                             HeightRequest="44"
-                                            CommandParameter="{Binding Id}"
-                                            Clicked="OnServiceBookClicked"/>
+                                            Command="{Binding SeleccionarServicioCommand, Source={RelativeSource AncestorType={x:Type viewModels:SalonDetailViewModel}}, x:DataType=viewModels:SalonDetailViewModel}"
+                                            CommandParameter="{Binding Id}"/>
 
                                     </Grid>
+
                                 </Border>
 
                             </DataTemplate>
 
                         </BindableLayout.ItemTemplate>
+
                     </VerticalStackLayout>
 
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
+
         </ScrollView>
 
-        <!-- BOTÓN INFERIOR -->
+        <!-- ================================= -->
+        <!-- BOTÓN INFERIOR DE RESERVACIÓN -->
+        <!-- ================================= -->
+
         <Border
             Grid.Row="1"
             BackgroundColor="#FFFFFF"
@@ -272,16 +327,16 @@
             Padding="24,12">
 
             <Button
-                x:Name="BookButton"
-                Text="Reservar cita 💗"
+                Text="{Binding TextoBotonReserva}"
                 BackgroundColor="#D85C89"
                 TextColor="#FFFFFF"
                 HeightRequest="54"
                 CornerRadius="14"
-                IsEnabled="False"
-                Clicked="OnBookClicked"/>
+                IsEnabled="{Binding PuedeReservar}"
+                Command="{Binding ReservarCommand}"/>
 
         </Border>
 
     </Grid>
+
 </ContentPage>

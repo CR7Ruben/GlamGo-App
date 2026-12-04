@@ -1,92 +1,227 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="GlamGo.Mobile.BookingPage"
-             BackgroundColor="{StaticResource GlamGoBackground}"
-             Shell.NavBarIsVisible="False">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:GlamGo.Mobile.Models"
+    xmlns:viewModels="clr-namespace:GlamGo.Mobile.ViewModels"
+    x:Class="GlamGo.Mobile.BookingPage"
+    x:DataType="viewModels:BookingViewModel"
+    BackgroundColor="{StaticResource GlamGoBackground}"
+    Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="*,Auto">
-    
+
         <ScrollView Grid.Row="0">
-        
-            <VerticalStackLayout Padding="24,30,24,25" Spacing="20">
-                <Button Text="← Volver" BackgroundColor="Transparent"
-                        TextColor="{StaticResource GlamGoPink}"
-                        HorizontalOptions="Start" Clicked="OnBackClicked" />
-                <Label Text="Reserva tu cita 💗" FontSize="28" FontAttributes="Bold"
-                       TextColor="{StaticResource GlamGoText}" />
-                <Label Text="Elige tu servicio, fecha, horario y estilista."
-                       FontSize="15" TextColor="{StaticResource Gray600}" />
-                <Border BackgroundColor="White" Stroke="#F2DCE5"
-                        StrokeShape="RoundRectangle 16" Padding="16">
+
+            <VerticalStackLayout
+                Padding="24,30,24,25"
+                Spacing="20">
+
+                <Button
+                    Text="← Volver"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource GlamGoPink}"
+                    HorizontalOptions="Start"
+                    Command="{Binding VolverCommand}" />
+
+                <Label
+                    Text="Reserva tu cita 💗"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource GlamGoText}" />
+
+                <Label
+                    Text="Elige tu servicio, fecha, horario y estilista."
+                    FontSize="15"
+                    TextColor="{StaticResource Gray600}" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#F2DCE5"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16">
+
                     <VerticalStackLayout Spacing="7">
-                        <Label x:Name="SalonNameLabel" Text="🌸 Cargando salón..."
-                               FontSize="18" FontAttributes="Bold"
-                               TextColor="{StaticResource GlamGoText}" />
-                        <Label Text="¡Un momento especial para ti!" FontSize="14"
-                               TextColor="{StaticResource Gray600}" />
+
+                        <Label
+                            Text="{Binding SalonName}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource GlamGoText}" />
+
+                        <Label
+                            Text="¡Un momento especial para ti!"
+                            FontSize="14"
+                            TextColor="{StaticResource Gray600}" />
+
                     </VerticalStackLayout>
+
                 </Border>
-                <Label Text="Selecciona tu servicio" FontSize="19" FontAttributes="Bold"
-                       TextColor="{StaticResource GlamGoText}" />
-                <Border BackgroundColor="White" Stroke="#F2DCE5"
-                        StrokeShape="RoundRectangle 14" Padding="12,3">
-                    <Picker x:Name="ServicioPicker" Title="Elige un servicio"
+
+                <Label
+                    Text="Selecciona tu servicio"
+                    FontSize="19"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource GlamGoText}" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#F2DCE5"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="12,3">
+
+                    <Picker
+                        Title="Elige un servicio"
+                        TitleColor="{StaticResource Gray600}"
+                        TextColor="{StaticResource GlamGoText}"
+                        ItemsSource="{Binding Servicios}"
+                        SelectedItem="{Binding ServicioSeleccionado, Mode=TwoWay}"
+                        ItemDisplayBinding="{Binding NombrePrecio}" />
+
+                </Border>
+
+                <Label
+                    Text="Selecciona una fecha"
+                    FontSize="19"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource GlamGoText}" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#F2DCE5"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="12,3">
+
+                    <DatePicker
+                        Format="dd/MM/yyyy"
+                        TextColor="{StaticResource GlamGoText}"
+                        MinimumDate="{Binding FechaMinima}"
+                        Date="{Binding FechaSeleccionada, Mode=TwoWay}" />
+
+                </Border>
+
+                <Label
+                    Text="Horarios disponibles"
+                    FontSize="19"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource GlamGoText}" />
+
+                <Label
+                    Text="{Binding HorariosInfo}"
+                    FontSize="13"
+                    TextColor="{StaticResource Gray600}" />
+
+                <ActivityIndicator
+                    IsVisible="{Binding IsLoading}"
+                    IsRunning="{Binding IsLoading}"
+                    Color="{StaticResource GlamGoPink}"
+                    HeightRequest="40" />
+
+                <FlexLayout
+                    Direction="Row"
+                    Wrap="Wrap"
+                    JustifyContent="Start"
+                    BindableLayout.ItemsSource="{Binding Horarios}">
+
+                    <BindableLayout.ItemTemplate>
+
+                        <DataTemplate x:DataType="models:HorarioReserva">
+
+                            <Button
+                                Text="{Binding HoraTexto}"
+                                Margin="0,0,10,10"
+                                BackgroundColor="{Binding ColorFondo}"
+                                TextColor="{Binding ColorTexto}"
+                                CornerRadius="12"
+                                Command="{Binding SeleccionarHorarioCommand,
+                                    Source={RelativeSource AncestorType={x:Type viewModels:BookingViewModel}},
+                                    x:DataType=viewModels:BookingViewModel}"
+                                CommandParameter="{Binding .}" />
+
+                        </DataTemplate>
+
+                    </BindableLayout.ItemTemplate>
+
+                </FlexLayout>
+
+                <VerticalStackLayout
+                    IsVisible="{Binding MostrarEstilistas}"
+                    Spacing="10">
+
+                    <Label
+                        Text="Selecciona tu estilista"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource GlamGoText}" />
+
+                    <Label
+                        Text="Solo aparecen profesionales disponibles en el horario elegido."
+                        FontSize="13"
+                        TextColor="{StaticResource Gray600}" />
+
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#F2DCE5"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="12,3">
+
+                        <Picker
+                            Title="Elige una estilista"
                             TitleColor="{StaticResource Gray600}"
                             TextColor="{StaticResource GlamGoText}"
-                            ItemDisplayBinding="{Binding NombrePrecio}"
-                            SelectedIndexChanged="OnServiceChanged" />
-                </Border>
-                <Label Text="Selecciona una fecha" FontSize="19" FontAttributes="Bold"
-                       TextColor="{StaticResource GlamGoText}" />
-                <Border BackgroundColor="White" Stroke="#F2DCE5"
-                        StrokeShape="RoundRectangle 14" Padding="12,3">
-                    <DatePicker x:Name="FechaPicker" Format="dd/MM/yyyy"
-                                TextColor="{StaticResource GlamGoText}"
-                                DateSelected="OnDateSelected" />
-                </Border>
-                <Label Text="Horarios disponibles" FontSize="19" FontAttributes="Bold"
-                       TextColor="{StaticResource GlamGoText}" />
-                <Label x:Name="HorariosInfoLabel"
-                       Text="Selecciona un servicio y una fecha para consultar los horarios."
-                       FontSize="13" TextColor="{StaticResource Gray600}" />
-                <ActivityIndicator x:Name="LoadingIndicator" IsVisible="False"
-                                   IsRunning="False" Color="{StaticResource GlamGoPink}"
-                                   HeightRequest="40" />
-                <FlexLayout x:Name="HorariosLayout" Direction="Row" Wrap="Wrap"
-                            JustifyContent="Start" />
-                <VerticalStackLayout x:Name="EstilistaSection" IsVisible="False" Spacing="10">
-                    <Label Text="Selecciona tu estilista" FontSize="19"
-                           FontAttributes="Bold" TextColor="{StaticResource GlamGoText}" />
-                    <Label Text="Solo aparecen profesionales disponibles en el horario elegido."
-                           FontSize="13" TextColor="{StaticResource Gray600}" />
-                    <Border BackgroundColor="White" Stroke="#F2DCE5"
-                            StrokeShape="RoundRectangle 14" Padding="12,3">
-                        <Picker x:Name="EstilistaPicker" Title="Elige una estilista"
-                                TitleColor="{StaticResource Gray600}"
-                                TextColor="{StaticResource GlamGoText}"
-                                ItemDisplayBinding="{Binding Nombre}"
-                                SelectedIndexChanged="OnStylistChanged" />
+                            ItemsSource="{Binding Estilistas}"
+                            SelectedItem="{Binding EstilistaSeleccionada, Mode=TwoWay}"
+                            ItemDisplayBinding="{Binding Nombre}" />
+
                     </Border>
+
                 </VerticalStackLayout>
-                <Border BackgroundColor="#FFF0F5" Stroke="#F2DCE5"
-                        StrokeShape="RoundRectangle 16" Padding="18">
+
+                <Border
+                    BackgroundColor="#FFF0F5"
+                    Stroke="#F2DCE5"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="Resumen de tu cita" FontSize="18" FontAttributes="Bold"
-                               TextColor="{StaticResource GlamGoText}" />
-                        <Label x:Name="ResumenLabel" Text="Selecciona un servicio y horario."
-                               FontSize="14" TextColor="{StaticResource Gray600}" />
+
+                        <Label
+                            Text="Resumen de tu cita"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource GlamGoText}" />
+
+                        <Label
+                            Text="{Binding Resumen}"
+                            FontSize="14"
+                            TextColor="{StaticResource Gray600}" />
+
                     </VerticalStackLayout>
+
                 </Border>
+
             </VerticalStackLayout>
+
         </ScrollView>
-        <Border Grid.Row="1" BackgroundColor="White" Stroke="#F2DCE5"
-                Padding="24,12">
-            <Button x:Name="ConfirmButton" Text="Confirmar reservación 💗"
-                    BackgroundColor="{StaticResource GlamGoPink}" TextColor="White"
-                    HeightRequest="54" CornerRadius="14" IsEnabled="False"
-                    Clicked="OnConfirmClicked" />
+
+        <Border
+            Grid.Row="1"
+            BackgroundColor="White"
+            Stroke="#F2DCE5"
+            Padding="24,12">
+
+            <Button
+                Text="{Binding TextoConfirmar}"
+                BackgroundColor="{StaticResource GlamGoPink}"
+                TextColor="White"
+                HeightRequest="54"
+                CornerRadius="14"
+                IsEnabled="{Binding PuedeConfirmar}"
+                Command="{Binding ConfirmarCommand}" />
+
         </Border>
+
     </Grid>
+
 </ContentPage>

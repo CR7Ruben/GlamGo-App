@@ -3,10 +3,107 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:GlamGo.Mobile.Models"
+    xmlns:vm="clr-namespace:GlamGo.Mobile.ViewModels"
     x:Class="GlamGo.Mobile.FavoritesPage"
+    x:DataType="vm:FavoritesViewModel"
     Title="Mis favoritos"
     BackgroundColor="#FDF3F5"
     Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+
+        <!-- TARJETA DE NEGOCIO FAVORITO -->
+
+        <DataTemplate
+            x:Key="FavoritoTemplate"
+            x:DataType="models:FavoritoItem">
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F0DEE5"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 18">
+
+                <VerticalStackLayout
+                    Spacing="14"
+                    Padding="17,18"
+                    BackgroundColor="White">
+
+                    <!-- NOMBRE Y CORAZÓN -->
+
+                    <Grid
+                        ColumnDefinitions="*,48"
+                        ColumnSpacing="8">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="{Binding NombreMostrar}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#2D2327"
+                            VerticalOptions="Center"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="2" />
+
+                        <!-- CORAZÓN VECTORIAL -->
+
+                        <Grid
+                            Grid.Column="1"
+                            WidthRequest="46"
+                            HeightRequest="46"
+                            BackgroundColor="Transparent"
+                            HorizontalOptions="End">
+
+                            <Path
+                                Data="M 12,21.35 L 10.55,20.03 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 C 9.24,3 10.91,3.81 12,5.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 C 22,12.28 18.6,15.36 13.45,20.04 Z"
+                                Fill="#D85C89"
+                                Stroke="#D85C89"
+                                StrokeThickness="1.7"
+                                StrokeLineJoin="Round"
+                                WidthRequest="27"
+                                HeightRequest="27"
+                                Aspect="Uniform"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                InputTransparent="True" />
+
+                            <Grid.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding QuitarFavoritoCommand,
+                                        Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}},
+                                        x:DataType=vm:FavoritesViewModel}"
+                                    CommandParameter="{Binding .}" />
+
+                            </Grid.GestureRecognizers>
+
+                        </Grid>
+
+                    </Grid>
+
+                    <!-- VER SERVICIOS -->
+
+                    <Button
+                        Text="Ver servicios"
+                        BackgroundColor="#D85C89"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="45"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        Command="{Binding VerServiciosCommand,
+                            Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}},
+                            x:DataType=vm:FavoritesViewModel}"
+                        CommandParameter="{Binding .}" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </DataTemplate>
+
+    </ContentPage.Resources>
 
     <Grid
         RowDefinitions="Auto,*"
@@ -14,6 +111,7 @@
         Padding="22,24,22,10">
 
         <!-- ENCABEZADO -->
+
         <VerticalStackLayout
             Grid.Row="0"
             Spacing="9">
@@ -25,8 +123,10 @@
                 TextColor="#D85C89">
 
                 <Label.GestureRecognizers>
+
                     <TapGestureRecognizer
-                        Tapped="OnBackTapped"/>
+                        Command="{Binding VolverCommand}" />
+
                 </Label.GestureRecognizers>
 
             </Label>
@@ -36,65 +136,148 @@
                 FontSize="11"
                 FontAttributes="Bold"
                 CharacterSpacing="2"
-                TextColor="#D85C89"/>
+                TextColor="#D85C89" />
 
             <Label
                 Text="Mis favoritos"
                 FontSize="27"
                 FontAttributes="Bold"
-                TextColor="#2D2327"/>
+                TextColor="#2D2327" />
 
             <Label
                 Text="Tus salones preferidos, siempre a tu alcance."
                 FontSize="13"
-                TextColor="#665B60"/>
+                TextColor="#665B60" />
 
             <Label
-                x:Name="CantidadLabel"
-                Text=""
+                Text="{Binding CantidadTexto}"
                 FontSize="13"
                 FontAttributes="Bold"
-                TextColor="#D85C89"/>
+                TextColor="#D85C89" />
 
         </VerticalStackLayout>
 
         <!-- CONTENIDO -->
+
         <Grid Grid.Row="1">
 
             <RefreshView
-                x:Name="Refrescar"
-                Refreshing="OnRefreshing">
+                IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+                Command="{Binding CargarCommand}">
 
                 <ScrollView>
 
                     <VerticalStackLayout
-                        x:Name="Lista"
                         Spacing="16"
-                        Padding="0,5,0,24"/>
+                        Padding="0,5,0,24">
+
+                        <!-- LISTA DE FAVORITOS -->
+
+                        <VerticalStackLayout
+                            Spacing="16"
+                            BindableLayout.ItemsSource="{Binding Favoritos}"
+                            BindableLayout.ItemTemplate="{StaticResource FavoritoTemplate}" />
+
+                        <!-- ESTADO VACÍO -->
+
+                        <Border
+                            IsVisible="{Binding MostrarVacio}"
+                            BackgroundColor="White"
+                            Stroke="#F0DEE5"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18">
+
+                            <VerticalStackLayout
+                                Spacing="12"
+                                Padding="20,35"
+                                BackgroundColor="White">
+
+                                <Label
+                                    Text="♡"
+                                    FontSize="48"
+                                    TextColor="#D85C89"
+                                    HorizontalTextAlignment="Center" />
+
+                                <Label
+                                    Text="Todavía no tienes favoritos"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="#2D2327"
+                                    HorizontalTextAlignment="Center" />
+
+                                <Label
+                                    Text="Explora los salones y toca el corazón de los que más te gusten."
+                                    FontSize="13"
+                                    TextColor="#665B60"
+                                    HorizontalTextAlignment="Center" />
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                        <!-- ESTADO DE ERROR -->
+
+                        <Border
+                            IsVisible="{Binding MostrarError}"
+                            BackgroundColor="White"
+                            Stroke="#F0DEE5"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18">
+
+                            <VerticalStackLayout
+                                Spacing="14"
+                                Padding="20,30"
+                                BackgroundColor="White">
+
+                                <Label
+                                    Text="No se pudieron cargar los favoritos"
+                                    FontSize="17"
+                                    FontAttributes="Bold"
+                                    TextColor="#2D2327"
+                                    HorizontalTextAlignment="Center" />
+
+                                <Label
+                                    Text="{Binding MensajeError}"
+                                    FontSize="13"
+                                    TextColor="DarkRed"
+                                    HorizontalTextAlignment="Center" />
+
+                                <Button
+                                    Text="Volver a intentar"
+                                    BackgroundColor="#D85C89"
+                                    TextColor="White"
+                                    CornerRadius="12"
+                                    HeightRequest="45"
+                                    Command="{Binding CargarCommand}" />
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </VerticalStackLayout>
 
                 </ScrollView>
 
             </RefreshView>
 
             <!-- INDICADOR DE CARGA -->
+
             <VerticalStackLayout
-                x:Name="LoadingLayout"
-                IsVisible="False"
+                IsVisible="{Binding IsLoading}"
                 VerticalOptions="Center"
                 HorizontalOptions="Center"
                 Spacing="12">
 
                 <ActivityIndicator
-                    x:Name="LoadingIndicator"
-                    IsRunning="False"
+                    IsRunning="{Binding IsLoading}"
                     Color="#D85C89"
                     WidthRequest="45"
-                    HeightRequest="45"/>
+                    HeightRequest="45" />
 
                 <Label
                     Text="Cargando favoritos..."
                     FontSize="14"
-                    TextColor="#665B60"/>
+                    TextColor="#665B60" />
 
             </VerticalStackLayout>
 

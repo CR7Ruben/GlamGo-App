@@ -1,14 +1,134 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:GlamGo.Mobile.Models"
+    xmlns:vm="clr-namespace:GlamGo.Mobile.ViewModels"
     x:Class="GlamGo.Mobile.MyAppointmentsPage"
+    x:DataType="vm:MyAppointmentsViewModel"
     BackgroundColor="{StaticResource GlamGoBackground}"
     Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+
+        <DataTemplate
+            x:Key="CitaCardTemplate"
+            x:DataType="models:CitaCliente">
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F2DCE5"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 18"
+                Padding="18">
+
+                <VerticalStackLayout Spacing="11">
+
+                    <Label
+                        Text="{Binding NegocioTexto}"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#4A3440" />
+
+                    <Label
+                        Text="{Binding ServicioTexto}"
+                        FontSize="15"
+                        TextColor="#4A3440" />
+
+                    <Label
+                        Text="{Binding EstilistaTexto}"
+                        FontSize="14"
+                        TextColor="#666666" />
+
+                    <Label
+                        Text="{Binding FechaTexto}"
+                        FontSize="14"
+                        TextColor="#666666" />
+
+                    <Label
+                        Text="{Binding EstadoTexto}"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{Binding ColorEstado}" />
+
+                    <Label
+                        Text="{Binding EstadoPagoTexto}"
+                        FontSize="14"
+                        TextColor="#666666" />
+
+                    <Label
+                        Text="{Binding PrecioTexto}"
+                        IsVisible="{Binding MostrarPrecio}"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#D85C89" />
+
+                    <VerticalStackLayout
+                        IsVisible="{Binding PuedePagar}"
+                        Spacing="10">
+
+                        <Button
+                            Text="Pagar cita"
+                            BackgroundColor="#D85C89"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Margin="0,5,0,0"
+                            Command="{Binding PagarCitaCommand,
+                                Source={RelativeSource AncestorType={x:Type vm:MyAppointmentsViewModel}},
+                                x:DataType=vm:MyAppointmentsViewModel}"
+                            CommandParameter="{Binding .}" />
+
+                        <Button
+                            Text="Ya pagué"
+                            BackgroundColor="#FFF0F5"
+                            TextColor="#D85C89"
+                            CornerRadius="12"
+                            Command="{Binding VerificarPagoCommand,
+                                Source={RelativeSource AncestorType={x:Type vm:MyAppointmentsViewModel}},
+                                x:DataType=vm:MyAppointmentsViewModel}"
+                            CommandParameter="{Binding .}" />
+
+                    </VerticalStackLayout>
+
+                    <Button
+                        Text="Cancelar cita"
+                        IsVisible="{Binding PuedeCancelar}"
+                        BackgroundColor="#FFF0F5"
+                        TextColor="#D85C89"
+                        CornerRadius="12"
+                        Margin="0,5,0,0"
+                        Command="{Binding CancelarCitaCommand,
+                            Source={RelativeSource AncestorType={x:Type vm:MyAppointmentsViewModel}},
+                            x:DataType=vm:MyAppointmentsViewModel}"
+                        CommandParameter="{Binding .}" />
+
+                    <Button
+                        Text="Calificar servicio"
+                        IsVisible="{Binding PuedeCalificar}"
+                        BackgroundColor="#D85C89"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        HeightRequest="48"
+                        Margin="0,8,0,0"
+                        Command="{Binding CalificarCitaCommand,
+                            Source={RelativeSource AncestorType={x:Type vm:MyAppointmentsViewModel}},
+                            x:DataType=vm:MyAppointmentsViewModel}"
+                        CommandParameter="{Binding .}" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </DataTemplate>
+
+    </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,Auto,*">
 
         <!-- ENCABEZADO -->
+
         <VerticalStackLayout
             Grid.Row="0"
             Padding="24,25,24,12"
@@ -19,7 +139,7 @@
                 BackgroundColor="Transparent"
                 TextColor="{StaticResource GlamGoPink}"
                 HorizontalOptions="Start"
-                Clicked="OnBackClicked" />
+                Command="{Binding VolverCommand}" />
 
             <Label
                 Text="Mis citas 💗"
@@ -35,6 +155,7 @@
         </VerticalStackLayout>
 
         <!-- PESTAÑAS -->
+
         <Grid
             Grid.Row="1"
             Padding="24,8,24,14"
@@ -42,65 +163,62 @@
             ColumnSpacing="10">
 
             <Button
-                x:Name="UpcomingTabButton"
                 Grid.Column="0"
                 Text="Próximas"
-                BackgroundColor="{StaticResource GlamGoPink}"
-                TextColor="White"
+                BackgroundColor="{Binding ColorFondoProximas}"
+                TextColor="{Binding ColorTextoProximas}"
                 CornerRadius="14"
                 HeightRequest="48"
-                Clicked="OnUpcomingTabClicked" />
+                Command="{Binding VerProximasCommand}" />
 
             <Button
-                x:Name="HistoryTabButton"
                 Grid.Column="1"
                 Text="Historial"
-                BackgroundColor="#FFF0F5"
-                TextColor="{StaticResource GlamGoPink}"
+                BackgroundColor="{Binding ColorFondoHistorial}"
+                TextColor="{Binding ColorTextoHistorial}"
                 CornerRadius="14"
                 HeightRequest="48"
-                Clicked="OnHistoryTabClicked" />
+                Command="{Binding VerHistorialCommand}" />
 
         </Grid>
 
         <!-- CONTENIDO -->
-        <RefreshView
-            x:Name="CitasRefreshView"
-            Grid.Row="2"
-            Refreshing="OnRefreshing">
 
-            <ScrollView
-                x:Name="AppointmentsScrollView">
+        <RefreshView
+            Grid.Row="2"
+            IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+            Command="{Binding CargarCitasCommand}">
+
+            <ScrollView>
 
                 <VerticalStackLayout
                     Padding="24,10,24,35"
                     Spacing="18">
 
                     <ActivityIndicator
-                        x:Name="LoadingIndicator"
-                        IsVisible="False"
-                        IsRunning="False"
+                        IsVisible="{Binding IsLoading}"
+                        IsRunning="{Binding IsLoading}"
                         Color="{StaticResource GlamGoPink}"
                         HeightRequest="45" />
 
                     <Label
-                        x:Name="ErrorLabel"
-                        IsVisible="False"
+                        Text="{Binding MensajeError}"
+                        IsVisible="{Binding MostrarError}"
                         TextColor="#B94A48"
                         FontSize="14" />
 
                     <Button
-                        x:Name="RetryButton"
                         Text="Volver a intentar"
-                        IsVisible="False"
+                        IsVisible="{Binding MostrarError}"
                         BackgroundColor="{StaticResource GlamGoPink}"
                         TextColor="White"
                         CornerRadius="12"
-                        Clicked="OnRetryClicked" />
+                        Command="{Binding CargarCitasCommand}" />
 
                     <!-- PRÓXIMAS -->
+
                     <VerticalStackLayout
-                        x:Name="UpcomingSection"
+                        IsVisible="{Binding MostrarProximas}"
                         Spacing="15">
 
                         <Label
@@ -110,22 +228,22 @@
                             TextColor="{StaticResource GlamGoText}" />
 
                         <Label
-                            x:Name="EmptyUpcomingLabel"
                             Text="Todavía no tienes próximas citas. 💗"
+                            IsVisible="{Binding MostrarVacioProximas}"
                             FontSize="14"
-                            TextColor="{StaticResource Gray600}"
-                            IsVisible="False" />
+                            TextColor="{StaticResource Gray600}" />
 
                         <VerticalStackLayout
-                            x:Name="UpcomingAppointmentsLayout"
-                            Spacing="15" />
+                            Spacing="15"
+                            BindableLayout.ItemsSource="{Binding CitasProximas}"
+                            BindableLayout.ItemTemplate="{StaticResource CitaCardTemplate}" />
 
                     </VerticalStackLayout>
 
                     <!-- HISTORIAL -->
+
                     <VerticalStackLayout
-                        x:Name="HistorySection"
-                        IsVisible="False"
+                        IsVisible="{Binding MostrarHistorial}"
                         Spacing="15">
 
                         <Label
@@ -135,27 +253,27 @@
                             TextColor="{StaticResource GlamGoText}" />
 
                         <Label
-                            x:Name="EmptyHistoryLabel"
                             Text="Aún no tienes citas en tu historial."
+                            IsVisible="{Binding MostrarVacioHistorial}"
                             FontSize="14"
-                            TextColor="{StaticResource Gray600}"
-                            IsVisible="False" />
+                            TextColor="{StaticResource Gray600}" />
 
                         <VerticalStackLayout
-                            x:Name="HistoryAppointmentsLayout"
-                            Spacing="15" />
+                            Spacing="15"
+                            BindableLayout.ItemsSource="{Binding CitasHistorial}"
+                            BindableLayout.ItemTemplate="{StaticResource CitaCardTemplate}" />
 
                     </VerticalStackLayout>
 
                     <!-- PAGINACIÓN -->
+
                     <VerticalStackLayout
-                        x:Name="PaginationSection"
-                        IsVisible="False"
+                        IsVisible="{Binding MostrarPaginacion}"
                         Spacing="12"
                         Margin="0,12,0,0">
 
                         <Label
-                            x:Name="PageInfoLabel"
+                            Text="{Binding InformacionPagina}"
                             HorizontalTextAlignment="Center"
                             TextColor="{StaticResource Gray600}"
                             FontSize="13" />
@@ -165,22 +283,22 @@
                             ColumnSpacing="12">
 
                             <Button
-                                x:Name="PreviousPageButton"
                                 Grid.Column="0"
                                 Text="← Anterior"
                                 BackgroundColor="#FFF0F5"
                                 TextColor="{StaticResource GlamGoPink}"
                                 CornerRadius="12"
-                                Clicked="OnPreviousPageClicked" />
+                                IsEnabled="{Binding PuedeAnterior}"
+                                Command="{Binding PaginaAnteriorCommand}" />
 
                             <Button
-                                x:Name="NextPageButton"
                                 Grid.Column="1"
                                 Text="Siguiente →"
                                 BackgroundColor="{StaticResource GlamGoPink}"
                                 TextColor="White"
                                 CornerRadius="12"
-                                Clicked="OnNextPageClicked" />
+                                IsEnabled="{Binding PuedeSiguiente}"
+                                Command="{Binding PaginaSiguienteCommand}" />
 
                         </Grid>
 
@@ -193,4 +311,5 @@
         </RefreshView>
 
     </Grid>
+
 </ContentPage>

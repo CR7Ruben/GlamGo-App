@@ -4,7 +4,9 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:models="clr-namespace:GlamGo.Mobile.Models"
+    xmlns:vm="clr-namespace:GlamGo.Mobile.ViewModels"
     x:Class="GlamGo.Mobile.MyReviewsPage"
+    x:DataType="vm:MyReviewsViewModel"
     BackgroundColor="#FDF3F5"
     Shell.NavBarIsVisible="False"
     Title="Mis reseñas">
@@ -12,6 +14,7 @@
     <Grid RowDefinitions="Auto,*">
 
         <!-- ENCABEZADO -->
+
         <VerticalStackLayout
             Grid.Row="0"
             Padding="24,24,24,12"
@@ -25,7 +28,7 @@
 
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer
-                        Tapped="OnBackTapped"/>
+                        Command="{Binding VolverCommand}" />
                 </Label.GestureRecognizers>
 
             </Label>
@@ -34,61 +37,67 @@
                 Text="Mis reseñas"
                 FontSize="30"
                 FontAttributes="Bold"
-                TextColor="#4A3440"/>
+                TextColor="#4A3440" />
 
             <Label
                 Text="Tus experiencias y opiniones en GlamGo"
                 FontSize="14"
-                TextColor="#8B7580"/>
+                TextColor="#8B7580" />
 
             <Label
-                x:Name="ReviewsCountLabel"
-                Text="Cargando reseñas..."
+                Text="{Binding CantidadTexto}"
                 FontSize="13"
                 FontAttributes="Bold"
-                TextColor="#D85C89"/>
+                TextColor="#D85C89" />
 
         </VerticalStackLayout>
 
         <!-- CONTENIDO -->
+
         <Grid Grid.Row="1">
 
             <RefreshView
-                x:Name="ReviewsRefreshView"
-                Refreshing="OnRefreshing">
+                IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+                Command="{Binding CargarResenasCommand}">
 
                 <CollectionView
-                    x:Name="ReviewsCollection"
                     SelectionMode="None"
                     Margin="16,0"
                     ItemsSource="{Binding Resenas}">
 
+                    <!-- ESTADO VACÍO -->
+
                     <CollectionView.EmptyView>
+
                         <VerticalStackLayout
                             Padding="25,70"
                             Spacing="15"
-                            HorizontalOptions="Center">
+                            HorizontalOptions="Center"
+                            IsVisible="{Binding MostrarVacio}">
 
                             <Label
                                 Text="⭐"
                                 FontSize="54"
-                                HorizontalTextAlignment="Center"/>
+                                HorizontalTextAlignment="Center" />
 
                             <Label
                                 Text="Aún no tienes reseñas"
                                 FontSize="20"
                                 FontAttributes="Bold"
                                 TextColor="#4A3440"
-                                HorizontalTextAlignment="Center"/>
+                                HorizontalTextAlignment="Center" />
 
                             <Label
                                 Text="Cuando califiques un servicio, tu reseña aparecerá aquí."
                                 FontSize="14"
                                 TextColor="#8B7580"
-                                HorizontalTextAlignment="Center"/>
+                                HorizontalTextAlignment="Center" />
 
                         </VerticalStackLayout>
+
                     </CollectionView.EmptyView>
+
+                    <!-- TARJETAS DE RESEÑAS -->
 
                     <CollectionView.ItemTemplate>
 
@@ -105,37 +114,41 @@
                                 <VerticalStackLayout Spacing="12">
 
                                     <!-- NEGOCIO -->
+
                                     <Label
                                         Text="{Binding NombreNegocio}"
                                         FontSize="19"
                                         FontAttributes="Bold"
-                                        TextColor="#4A3440"/>
+                                        TextColor="#4A3440" />
 
                                     <!-- CALIFICACIÓN -->
+
                                     <HorizontalStackLayout Spacing="10">
 
                                         <Label
                                             Text="{Binding Estrellas}"
                                             FontSize="23"
-                                            TextColor="#D85C89"/>
+                                            TextColor="#D85C89" />
 
                                         <Label
                                             Text="{Binding FechaTexto}"
                                             FontSize="12"
                                             TextColor="#8B7580"
-                                            VerticalTextAlignment="Center"/>
+                                            VerticalTextAlignment="Center" />
 
                                     </HorizontalStackLayout>
 
                                     <!-- COMENTARIO -->
+
                                     <Label
                                         Text="{Binding Comentario}"
                                         FontSize="14"
                                         TextColor="#665B60"
                                         LineBreakMode="WordWrap"
-                                        IsVisible="{Binding TieneComentario}"/>
+                                        IsVisible="{Binding TieneComentario}" />
 
                                     <!-- FOTOGRAFÍAS -->
+
                                     <VerticalStackLayout
                                         Spacing="8"
                                         IsVisible="{Binding TieneFotos}">
@@ -144,7 +157,7 @@
                                             Text="Fotografías de tu experiencia"
                                             FontSize="13"
                                             FontAttributes="Bold"
-                                            TextColor="#4A3440"/>
+                                            TextColor="#4A3440" />
 
                                         <ScrollView
                                             Orientation="Horizontal"
@@ -169,7 +182,7 @@
                                                                 Source="{Binding ImagenUrl}"
                                                                 Aspect="AspectFill"
                                                                 WidthRequest="110"
-                                                                HeightRequest="110"/>
+                                                                HeightRequest="110" />
 
                                                         </Border>
 
@@ -184,6 +197,7 @@
                                     </VerticalStackLayout>
 
                                     <!-- RESPUESTA DEL NEGOCIO -->
+
                                     <Border
                                         BackgroundColor="#FFF0F5"
                                         StrokeThickness="0"
@@ -197,23 +211,24 @@
                                                 Text="💬 Respuesta del negocio"
                                                 FontSize="13"
                                                 FontAttributes="Bold"
-                                                TextColor="#D85C89"/>
+                                                TextColor="#D85C89" />
 
                                             <Label
                                                 Text="{Binding Respuesta}"
                                                 FontSize="13"
                                                 TextColor="#4A3440"
-                                                LineBreakMode="WordWrap"/>
+                                                LineBreakMode="WordWrap" />
 
                                         </VerticalStackLayout>
 
                                     </Border>
 
                                     <!-- VISIBILIDAD -->
+
                                     <Label
                                         Text="{Binding EstadoVisibilidad}"
                                         FontSize="12"
-                                        TextColor="#8B7580"/>
+                                        TextColor="#8B7580" />
 
                                 </VerticalStackLayout>
 
@@ -227,25 +242,54 @@
 
             </RefreshView>
 
-            <!-- INDICADOR DE CARGA -->
+            <!-- MENSAJE DE ERROR -->
+
             <VerticalStackLayout
-                x:Name="LoadingLayout"
-                IsVisible="False"
+                IsVisible="{Binding MostrarError}"
+                VerticalOptions="Center"
+                Padding="25"
+                Spacing="14">
+
+                <Label
+                    Text="No se pudieron cargar las reseñas"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#4A3440"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="{Binding MensajeError}"
+                    FontSize="13"
+                    TextColor="#B94A48"
+                    HorizontalTextAlignment="Center" />
+
+                <Button
+                    Text="Volver a intentar"
+                    BackgroundColor="#D85C89"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Command="{Binding CargarResenasCommand}" />
+
+            </VerticalStackLayout>
+
+            <!-- INDICADOR DE CARGA -->
+
+            <VerticalStackLayout
+                IsVisible="{Binding IsLoading}"
                 VerticalOptions="Center"
                 HorizontalOptions="Center"
                 Spacing="12">
 
                 <ActivityIndicator
-                    x:Name="LoadingIndicator"
-                    IsRunning="False"
+                    IsRunning="{Binding IsLoading}"
                     Color="#D85C89"
                     WidthRequest="45"
-                    HeightRequest="45"/>
+                    HeightRequest="45" />
 
                 <Label
                     Text="Cargando tus reseñas..."
                     FontSize="14"
-                    TextColor="#8B7580"/>
+                    TextColor="#8B7580" />
 
             </VerticalStackLayout>
 

@@ -3,34 +3,68 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:GlamGo.Mobile.ViewModels"
+    xmlns:models="clr-namespace:GlamGo.Mobile.Models"
     x:Class="GlamGo.Mobile.HomePage"
+    x:DataType="viewModels:HomeViewModel"
+    x:Name="HomeRoot"
     BackgroundColor="#FDF3F5"
     Shell.NavBarIsVisible="False">
 
     <ContentPage.Resources>
 
-        <Style x:Key="TituloSeccion" TargetType="Label">
-            <Setter Property="FontSize" Value="20"/>
-            <Setter Property="FontAttributes" Value="Bold"/>
-            <Setter Property="TextColor" Value="#2D2327"/>
+        <Style
+            x:Key="TituloSeccion"
+            TargetType="Label">
+
+            <Setter
+                Property="FontSize"
+                Value="20"/>
+
+            <Setter
+                Property="FontAttributes"
+                Value="Bold"/>
+
+            <Setter
+                Property="TextColor"
+                Value="#2D2327"/>
+
         </Style>
 
-        <Style x:Key="TextoNavegacion" TargetType="Label">
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="TextColor" Value="#665B60"/>
-            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Style
+            x:Key="TextoNavegacion"
+            TargetType="Label">
+
+            <Setter
+                Property="FontSize"
+                Value="11"/>
+
+            <Setter
+                Property="TextColor"
+                Value="#665B60"/>
+
+            <Setter
+                Property="HorizontalTextAlignment"
+                Value="Center"/>
+
         </Style>
 
     </ContentPage.Resources>
 
     <Grid RowDefinitions="*,Auto">
 
+        <!-- ================================= -->
         <!-- CONTENIDO DESPLAZABLE -->
+        <!-- ================================= -->
+
         <ScrollView Grid.Row="0">
 
             <VerticalStackLayout Spacing="0">
 
+                <!-- ================================= -->
                 <!-- ENCABEZADO -->
+                <!-- ================================= -->
+
                 <Border
                     BackgroundColor="#FBE3EB"
                     StrokeThickness="0"
@@ -45,7 +79,8 @@
                             ColumnDefinitions="*,Auto,Auto,Auto"
                             ColumnSpacing="8">
 
-                            <!-- LOGO -->
+                            <!-- LOGO GLAMGO -->
+
                             <HorizontalStackLayout
                                 Grid.Column="0"
                                 VerticalOptions="Center"
@@ -65,41 +100,44 @@
 
                             </HorizontalStackLayout>
 
-                            
-                    <!-- FAVORITOS: CORAZÓN VECTORIAL -->
-                        <Border
-                            Grid.Column="1"
-                            WidthRequest="42"
-                            HeightRequest="42"
-                            BackgroundColor="White"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 14">
+                            <!-- FAVORITOS -->
+
+                            <Border
+                                Grid.Column="1"
+                                WidthRequest="42"
+                                HeightRequest="42"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14">
 
                                 <Grid BackgroundColor="Transparent">
 
-                        <Path
-                            Data="M 12,21.35 L 10.55,20.03 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 C 9.24,3 10.91,3.81 12,5.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 C 22,12.28 18.6,15.36 13.45,20.04 Z"
-                            Fill="Transparent"
-                            Stroke="#D85C89"
-                            StrokeThickness="1.7"
-                            StrokeLineJoin="Round"
-                            WidthRequest="25"
-                            HeightRequest="25"
-                            Aspect="Uniform"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            InputTransparent="True"/>
+                                    <Path
+                                        Data="M 12,21.35 L 10.55,20.03 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 C 9.24,3 10.91,3.81 12,5.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 C 22,12.28 18.6,15.36 13.45,20.04 Z"
+                                        Fill="Transparent"
+                                        Stroke="#D85C89"
+                                        StrokeThickness="1.7"
+                                        StrokeLineJoin="Round"
+                                        WidthRequest="25"
+                                        HeightRequest="25"
+                                        Aspect="Uniform"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        InputTransparent="True"/>
 
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                    Tapped="OnFavoritesHeaderTapped"/>
-                                </Grid.GestureRecognizers>
+                                    <Grid.GestureRecognizers>
 
-                            </Grid>
-                        </Border>
+                                        <TapGestureRecognizer
+                                            Command="{Binding AbrirFavoritosCommand}"/>
 
+                                    </Grid.GestureRecognizers>
+
+                                </Grid>
+
+                            </Border>
 
                             <!-- NOTIFICACIONES -->
+
                             <Button
                                 Grid.Column="2"
                                 Text="♧"
@@ -110,9 +148,10 @@
                                 Padding="0"
                                 BackgroundColor="White"
                                 TextColor="#D85C89"
-                                Clicked="OnNotificationsClicked"/>
+                                Command="{Binding MostrarNotificacionesCommand}"/>
 
                             <!-- PERFIL -->
+
                             <Button
                                 Grid.Column="3"
                                 Text="♙"
@@ -123,11 +162,14 @@
                                 Padding="0"
                                 BackgroundColor="#F5E4EA"
                                 TextColor="#D85C89"
-                                Clicked="OnProfileClicked"/>
+                                Command="{Binding AbrirMiCuentaCommand}"/>
 
                         </Grid>
 
+                        <!-- ================================= -->
                         <!-- BIENVENIDA -->
+                        <!-- ================================= -->
+
                         <Label
                             Text="TU ESPACIO DE BELLEZA"
                             FontSize="10"
@@ -154,7 +196,10 @@
                             TextColor="#665B60"
                             Margin="0,9,0,20"/>
 
+                        <!-- ================================= -->
                         <!-- BUSCADOR -->
+                        <!-- ================================= -->
+
                         <Border
                             BackgroundColor="White"
                             Stroke="#EED9E2"
@@ -174,7 +219,6 @@
                                     VerticalOptions="Center"/>
 
                                 <Entry
-                                    x:Name="SearchEntry"
                                     Grid.Column="1"
                                     Placeholder="Buscar salones o servicios..."
                                     PlaceholderColor="#9C8C94"
@@ -182,22 +226,30 @@
                                     BackgroundColor="Transparent"
                                     FontSize="13"
                                     ClearButtonVisibility="WhileEditing"
-                                    TextChanged="OnSearchTextChanged"/>
+                                    Text="{Binding TextoBusqueda, Mode=TwoWay}"/>
 
                             </Grid>
+
                         </Border>
 
                     </VerticalStackLayout>
+
                 </Border>
 
+                <!-- ================================= -->
                 <!-- CONTENIDO PRINCIPAL -->
+                <!-- ================================= -->
+
                 <VerticalStackLayout
                     Padding="24,25,24,30"
                     Spacing="0"
                     MaximumWidthRequest="430"
                     HorizontalOptions="Fill">
 
+                    <!-- ================================= -->
                     <!-- CATEGORÍAS -->
+                    <!-- ================================= -->
+
                     <Grid
                         ColumnDefinitions="*,Auto"
                         Margin="0,0,0,16">
@@ -215,19 +267,26 @@
                             VerticalOptions="Center">
 
                             <Label.GestureRecognizers>
+
                                 <TapGestureRecognizer
-                                    Tapped="OnExploreTapped"/>
+                                    Command="{Binding ExplorarCommand}"/>
+
                             </Label.GestureRecognizers>
 
                         </Label>
+
                     </Grid>
 
+                    <!-- ================================= -->
                     <!-- ICONOS DE CATEGORÍAS -->
+                    <!-- ================================= -->
+
                     <Grid
                         ColumnDefinitions="*,*,*,*"
                         ColumnSpacing="8">
 
                         <!-- UÑAS -->
+
                         <VerticalStackLayout
                             Grid.Column="0"
                             Spacing="7">
@@ -245,9 +304,11 @@
                                     VerticalOptions="Center"/>
 
                                 <Border.GestureRecognizers>
+
                                     <TapGestureRecognizer
-                                        Tapped="OnCategoryTapped"
+                                        Command="{Binding SeleccionarCategoriaCommand}"
                                         CommandParameter="Uñas"/>
+
                                 </Border.GestureRecognizers>
 
                             </Border>
@@ -261,6 +322,7 @@
                         </VerticalStackLayout>
 
                         <!-- CABELLO -->
+
                         <VerticalStackLayout
                             Grid.Column="1"
                             Spacing="7">
@@ -279,9 +341,11 @@
                                     VerticalOptions="Center"/>
 
                                 <Border.GestureRecognizers>
+
                                     <TapGestureRecognizer
-                                        Tapped="OnCategoryTapped"
+                                        Command="{Binding SeleccionarCategoriaCommand}"
                                         CommandParameter="Cabello"/>
+
                                 </Border.GestureRecognizers>
 
                             </Border>
@@ -295,6 +359,7 @@
                         </VerticalStackLayout>
 
                         <!-- FACIAL -->
+
                         <VerticalStackLayout
                             Grid.Column="2"
                             Spacing="7">
@@ -313,9 +378,11 @@
                                     VerticalOptions="Center"/>
 
                                 <Border.GestureRecognizers>
+
                                     <TapGestureRecognizer
-                                        Tapped="OnCategoryTapped"
+                                        Command="{Binding SeleccionarCategoriaCommand}"
                                         CommandParameter="Facial"/>
+
                                 </Border.GestureRecognizers>
 
                             </Border>
@@ -329,6 +396,7 @@
                         </VerticalStackLayout>
 
                         <!-- MAQUILLAJE -->
+
                         <VerticalStackLayout
                             Grid.Column="3"
                             Spacing="7">
@@ -347,9 +415,11 @@
                                     VerticalOptions="Center"/>
 
                                 <Border.GestureRecognizers>
+
                                     <TapGestureRecognizer
-                                        Tapped="OnCategoryTapped"
+                                        Command="{Binding SeleccionarCategoriaCommand}"
                                         CommandParameter="Maquillaje"/>
+
                                 </Border.GestureRecognizers>
 
                             </Border>
@@ -364,7 +434,10 @@
 
                     </Grid>
 
-                    <!-- BANNER -->
+                    <!-- ================================= -->
+                    <!-- BANNER PROMOCIONAL -->
+                    <!-- ================================= -->
+
                     <Border
                         BackgroundColor="#F5E4EA"
                         StrokeThickness="0"
@@ -405,9 +478,13 @@
                                 VerticalOptions="Center"/>
 
                         </Grid>
+
                     </Border>
 
-                    <!-- TÍTULO DE SALONES -->
+                    <!-- ================================= -->
+                    <!-- DESCUBRE SALONES -->
+                    <!-- ================================= -->
+
                     <Grid
                         ColumnDefinitions="*,Auto"
                         Margin="0,0,0,15">
@@ -425,40 +502,50 @@
                             VerticalOptions="Center">
 
                             <Label.GestureRecognizers>
+
                                 <TapGestureRecognizer
-                                    Tapped="OnExploreTapped"/>
+                                    Command="{Binding ExplorarCommand}"/>
+
                             </Label.GestureRecognizers>
 
                         </Label>
 
                     </Grid>
 
-                    <!-- RESULTADOS -->
+                    <!-- ================================= -->
+                    <!-- RESULTADOS DE BÚSQUEDA -->
+                    <!-- ================================= -->
+
                     <Label
-                        x:Name="SearchStatusLabel"
+                        Text="{Binding EstadoBusqueda}"
                         FontSize="12"
                         TextColor="#665B60"
-                        IsVisible="False"
+                        IsVisible="{Binding MostrarEstadoBusqueda}"
                         Margin="0,0,0,12"/>
 
+                    <!-- ================================= -->
                     <!-- INDICADOR DE CARGA -->
+                    <!-- ================================= -->
+
                     <ActivityIndicator
-                        x:Name="LoadingIndicator"
                         Color="#D85C89"
-                        IsVisible="False"
-                        IsRunning="False"
+                        IsVisible="{Binding Cargando}"
+                        IsRunning="{Binding Cargando}"
                         HeightRequest="42"/>
 
+                    <!-- ================================= -->
                     <!-- LISTA DE NEGOCIOS -->
+                    <!-- ================================= -->
+
                     <VerticalStackLayout
-                        x:Name="BusinessList"
                         Spacing="14"
-                        IsVisible="False"
+                        IsVisible="{Binding MostrarNegocios}"
                         BindableLayout.ItemsSource="{Binding Negocios}">
 
                         <BindableLayout.ItemTemplate>
 
-                            <DataTemplate>
+                            <DataTemplate
+                                x:DataType="models:NegocioTarjeta">
 
                                 <Border
                                     BackgroundColor="White"
@@ -469,7 +556,10 @@
 
                                     <VerticalStackLayout Spacing="0">
 
+                                        <!-- ================================= -->
                                         <!-- FOTO DEL NEGOCIO -->
+                                        <!-- ================================= -->
+
                                         <Grid
                                             HeightRequest="155"
                                             BackgroundColor="#F5E4EA"
@@ -480,7 +570,8 @@
                                                 Aspect="AspectFill"
                                                 IsVisible="{Binding TienePortada}"/>
 
-                                            <!-- CUANDO NO HAY FOTO -->
+                                            <!-- SIN FOTO -->
+
                                             <Label
                                                 Text="GlamGo"
                                                 FontFamily="serif"
@@ -490,7 +581,10 @@
                                                 VerticalOptions="Center"
                                                 IsVisible="{Binding SinPortada}"/>
 
-                                            <!-- CORAZÓN VECTORIAL -->
+                                            <!-- ================================= -->
+                                            <!-- CORAZÓN DE FAVORITOS -->
+                                            <!-- ================================= -->
+
                                             <Grid
                                                 WidthRequest="46"
                                                 HeightRequest="46"
@@ -499,7 +593,6 @@
                                                 VerticalOptions="Start"
                                                 BackgroundColor="Transparent">
 
-                                                <!-- CORAZÓN DE CONTORNO -->
                                                 <Path
                                                     Data="M 12,21.35 L 10.55,20.03 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 C 9.24,3 10.91,3.81 12,5.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 C 22,12.28 18.6,15.36 13.45,20.04 Z"
                                                     Fill="{Binding ColorCorazon}"
@@ -513,18 +606,22 @@
                                                     VerticalOptions="Center"
                                                     InputTransparent="True"/>
 
-                                                <!-- TOCAR CORAZÓN -->
                                                 <Grid.GestureRecognizers>
+
                                                     <TapGestureRecognizer
-                                                        Tapped="OnFavoriteHeartTapped"
+                                                        Command="{Binding CambiarFavoritoCommand, Source={RelativeSource AncestorType={x:Type viewModels:HomeViewModel}}, x:DataType=viewModels:HomeViewModel}"
                                                         CommandParameter="{Binding Id}"/>
+
                                                 </Grid.GestureRecognizers>
 
                                             </Grid>
 
                                         </Grid>
 
+                                        <!-- ================================= -->
                                         <!-- INFORMACIÓN DEL SALÓN -->
+                                        <!-- ================================= -->
+
                                         <VerticalStackLayout
                                             Padding="16"
                                             Spacing="9">
@@ -548,14 +645,15 @@
                                                 TextColor="#D85C89"/>
 
                                             <!-- VER SERVICIOS -->
+
                                             <Button
                                                 Text="Ver servicios"
                                                 BackgroundColor="#D85C89"
                                                 TextColor="White"
                                                 CornerRadius="12"
                                                 HeightRequest="44"
-                                                CommandParameter="{Binding Id}"
-                                                Clicked="OnViewServicesClicked"/>
+                                                Command="{Binding VerServiciosCommand, Source={RelativeSource AncestorType={x:Type viewModels:HomeViewModel}}, x:DataType=viewModels:HomeViewModel}"
+                                                CommandParameter="{Binding Id}"/>
 
                                         </VerticalStackLayout>
 
@@ -569,14 +667,17 @@
 
                     </VerticalStackLayout>
 
+                    <!-- ================================= -->
                     <!-- SIN RESULTADOS -->
+                    <!-- ================================= -->
+
                     <Border
-                        x:Name="EmptySalonsCard"
                         BackgroundColor="White"
                         Stroke="#F0DEE5"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 18"
-                        Padding="22,28">
+                        Padding="22,28"
+                        IsVisible="{Binding MostrarVacio}">
 
                         <VerticalStackLayout
                             Spacing="12"
@@ -589,16 +690,14 @@
                                 HorizontalTextAlignment="Center"/>
 
                             <Label
-                                x:Name="EmptyTitleLabel"
-                                Text="Próximamente, salones para ti"
+                                Text="{Binding TituloVacio}"
                                 FontSize="16"
                                 FontAttributes="Bold"
                                 TextColor="#2D2327"
                                 HorizontalTextAlignment="Center"/>
 
                             <Label
-                                x:Name="EmptyDescriptionLabel"
-                                Text="Aquí aparecerán los negocios disponibles."
+                                Text="{Binding DescripcionVacio}"
                                 FontSize="13"
                                 TextColor="#665B60"
                                 HorizontalTextAlignment="Center"/>
@@ -613,7 +712,10 @@
 
         </ScrollView>
 
+        <!-- ================================= -->
         <!-- NAVEGACIÓN INFERIOR -->
+        <!-- ================================= -->
+
         <Border
             Grid.Row="1"
             BackgroundColor="White"
@@ -624,6 +726,7 @@
             <Grid ColumnDefinitions="*,*,*,*">
 
                 <!-- INICIO -->
+
                 <VerticalStackLayout
                     Grid.Column="0"
                     Spacing="4"
@@ -645,6 +748,7 @@
                 </VerticalStackLayout>
 
                 <!-- EXPLORAR -->
+
                 <VerticalStackLayout
                     Grid.Column="1"
                     Spacing="4"
@@ -661,13 +765,16 @@
                         Style="{StaticResource TextoNavegacion}"/>
 
                     <VerticalStackLayout.GestureRecognizers>
+
                         <TapGestureRecognizer
-                            Tapped="OnExploreTapped"/>
+                            Command="{Binding ExplorarCommand}"/>
+
                     </VerticalStackLayout.GestureRecognizers>
 
                 </VerticalStackLayout>
 
                 <!-- MIS CITAS -->
+
                 <VerticalStackLayout
                     Grid.Column="2"
                     Spacing="4"
@@ -684,13 +791,16 @@
                         Style="{StaticResource TextoNavegacion}"/>
 
                     <VerticalStackLayout.GestureRecognizers>
+
                         <TapGestureRecognizer
-                            Tapped="OnMyAppointmentsTapped"/>
+                            Command="{Binding AbrirMisCitasCommand}"/>
+
                     </VerticalStackLayout.GestureRecognizers>
 
                 </VerticalStackLayout>
 
                 <!-- PERFIL -->
+
                 <VerticalStackLayout
                     Grid.Column="3"
                     Spacing="4"
@@ -707,8 +817,10 @@
                         Style="{StaticResource TextoNavegacion}"/>
 
                     <VerticalStackLayout.GestureRecognizers>
+
                         <TapGestureRecognizer
-                            Tapped="OnProfileTapped"/>
+                            Command="{Binding AbrirMiCuentaCommand}"/>
+
                     </VerticalStackLayout.GestureRecognizers>
 
                 </VerticalStackLayout>

@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:GlamGo.Mobile.ViewModels"
     x:Class="GlamGo.Mobile.RegisterPage"
+    x:DataType="viewModels:RegisterViewModel"
     BackgroundColor="#FDF3F5"
     Shell.NavBarIsVisible="False">
 
     <ContentPage.Resources>
+
         <Style x:Key="CampoLabel" TargetType="Label">
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontAttributes" Value="Bold"/>
@@ -28,6 +32,7 @@
             <Setter Property="Margin" Value="0,0,4,4"/>
             <Setter Property="Padding" Value="5,4"/>
         </Style>
+
     </ContentPage.Resources>
 
     <ScrollView>
@@ -53,21 +58,25 @@
                         HorizontalOptions="Start">
 
                         <HorizontalStackLayout Spacing="9">
+
                             <Label
                                 Text="←"
                                 FontSize="18"
                                 TextColor="#D85C89"/>
+
                             <Label
                                 Text="Volver al inicio"
                                 FontSize="13"
                                 FontAttributes="Bold"
                                 TextColor="#D85C89"/>
+
                         </HorizontalStackLayout>
 
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer
-                                Tapped="OnVolverClicked"/>
+                                Command="{Binding VolverCommand}"/>
                         </Border.GestureRecognizers>
+
                     </Border>
 
                     <!-- LOGOTIPO -->
@@ -80,6 +89,7 @@
                             WidthRequest="65"
                             HeightRequest="58"
                             HorizontalOptions="Center">
+
                             <Path
                                 Data="M 32,27 C 16,14 25,0 32,3 C 43,8 41,19 32,27
                                       M 32,27 C 44,13 60,20 56,31 C 51,40 41,36 32,27
@@ -88,26 +98,31 @@
                                 Stroke="#D85C89"
                                 StrokeThickness="1.5"
                                 Fill="Transparent"/>
+
                         </Grid>
 
                         <HorizontalStackLayout
                             Spacing="0"
                             HorizontalOptions="Center">
+
                             <Label
                                 Text="Glam"
                                 FontFamily="serif"
                                 FontSize="49"
                                 TextColor="#2D2327"/>
+
                             <Label
                                 Text="Go"
                                 FontFamily="serif"
                                 FontSize="49"
                                 TextColor="#D7AC75"/>
+
                             <Label
                                 Text="✦"
                                 FontSize="15"
                                 TextColor="#D85C89"
                                 VerticalOptions="Start"/>
+
                         </HorizontalStackLayout>
 
                         <Label
@@ -116,12 +131,14 @@
                             FontAttributes="Bold"
                             TextColor="#2D2327"
                             HorizontalTextAlignment="Center"/>
+
                         <Label
                             Text="profesionales de belleza"
                             FontSize="15"
                             FontAttributes="Bold"
                             TextColor="#2D2327"
                             HorizontalTextAlignment="Center"/>
+
                     </VerticalStackLayout>
 
                     <!-- BENEFICIOS -->
@@ -129,7 +146,10 @@
                         Spacing="9"
                         HorizontalOptions="Center">
 
-                        <Grid ColumnDefinitions="22,Auto" ColumnSpacing="10">
+                        <Grid
+                            ColumnDefinitions="22,Auto"
+                            ColumnSpacing="10">
+
                             <Label
                                 Text="✓"
                                 BackgroundColor="#D85C89"
@@ -140,22 +160,29 @@
                                 HeightRequest="20"
                                 HorizontalTextAlignment="Center"
                                 VerticalTextAlignment="Center">
+
                                 <Label.Clip>
                                     <EllipseGeometry
                                         Center="10,10"
                                         RadiusX="10"
                                         RadiusY="10"/>
                                 </Label.Clip>
+
                             </Label>
+
                             <Label
                                 Grid.Column="1"
                                 Text="Reserva tu cita en minutos"
                                 FontSize="13"
                                 TextColor="#2D2327"
                                 VerticalOptions="Center"/>
+
                         </Grid>
 
-                        <Grid ColumnDefinitions="22,Auto" ColumnSpacing="10">
+                        <Grid
+                            ColumnDefinitions="22,Auto"
+                            ColumnSpacing="10">
+
                             <Label
                                 Text="✓"
                                 BackgroundColor="#D85C89"
@@ -166,22 +193,29 @@
                                 HeightRequest="20"
                                 HorizontalTextAlignment="Center"
                                 VerticalTextAlignment="Center">
+
                                 <Label.Clip>
                                     <EllipseGeometry
                                         Center="10,10"
                                         RadiusX="10"
                                         RadiusY="10"/>
                                 </Label.Clip>
+
                             </Label>
+
                             <Label
                                 Grid.Column="1"
                                 Text="Compara servicios y precios"
                                 FontSize="13"
                                 TextColor="#2D2327"
                                 VerticalOptions="Center"/>
+
                         </Grid>
 
-                        <Grid ColumnDefinitions="22,Auto" ColumnSpacing="10">
+                        <Grid
+                            ColumnDefinitions="22,Auto"
+                            ColumnSpacing="10">
+
                             <Label
                                 Text="✓"
                                 BackgroundColor="#D85C89"
@@ -192,21 +226,27 @@
                                 HeightRequest="20"
                                 HorizontalTextAlignment="Center"
                                 VerticalTextAlignment="Center">
+
                                 <Label.Clip>
                                     <EllipseGeometry
                                         Center="10,10"
                                         RadiusX="10"
                                         RadiusY="10"/>
                                 </Label.Clip>
+
                             </Label>
+
                             <Label
                                 Grid.Column="1"
                                 Text="Lee reseñas de otras clientas"
                                 FontSize="13"
                                 TextColor="#2D2327"
                                 VerticalOptions="Center"/>
+
                         </Grid>
+
                     </VerticalStackLayout>
+
                 </VerticalStackLayout>
             </VerticalStackLayout>
 
@@ -229,35 +269,44 @@
                         Margin="0,0,0,15">
 
                         <VerticalStackLayout Spacing="9">
+
                             <Label
                                 Text="Iniciar sesión"
                                 FontSize="17"
                                 FontAttributes="Bold"
                                 TextColor="#665B60"
                                 HorizontalTextAlignment="Center">
+
                                 <Label.GestureRecognizers>
                                     <TapGestureRecognizer
-                                        Tapped="OnLoginTapped"/>
+                                        Command="{Binding IrALoginCommand}"/>
                                 </Label.GestureRecognizers>
+
                             </Label>
+
                             <BoxView
                                 Color="Transparent"
                                 HeightRequest="2"/>
+
                         </VerticalStackLayout>
 
                         <VerticalStackLayout
                             Grid.Column="1"
                             Spacing="9">
+
                             <Label
                                 Text="Regístrate"
                                 FontSize="17"
                                 FontAttributes="Bold"
                                 TextColor="#D85C89"
                                 HorizontalTextAlignment="Center"/>
+
                             <BoxView
                                 Color="#D85C89"
                                 HeightRequest="2"/>
+
                         </VerticalStackLayout>
+
                     </Grid>
 
                     <!-- TARJETA DE REGISTRO -->
@@ -302,9 +351,12 @@
                                         x:Name="NombreEntry"
                                         Grid.Column="1"
                                         Style="{StaticResource CampoEntry}"
+                                        Text="{Binding Nombre, Mode=TwoWay}"
                                         Placeholder="Tu nombre"
                                         Margin="5,0,0,0"/>
+
                                 </Grid>
+
                             </Border>
 
                             <!-- CORREO -->
@@ -337,10 +389,13 @@
                                         x:Name="CorreoEntry"
                                         Grid.Column="1"
                                         Style="{StaticResource CampoEntry}"
+                                        Text="{Binding Correo, Mode=TwoWay}"
                                         Placeholder="tu@correo.com"
                                         Keyboard="Email"
                                         Margin="5,0,0,0"/>
+
                                 </Grid>
+
                             </Border>
 
                             <!-- TELÉFONO -->
@@ -380,10 +435,13 @@
                                         x:Name="TelefonoEntry"
                                         Grid.Column="1"
                                         Style="{StaticResource CampoEntry}"
+                                        Text="{Binding Telefono, Mode=TwoWay}"
                                         Placeholder="Tu número de teléfono"
                                         Keyboard="Telephone"
                                         Margin="5,0,0,0"/>
+
                                 </Grid>
+
                             </Border>
 
                             <!-- CONTRASEÑA -->
@@ -418,19 +476,21 @@
                                         x:Name="ContrasenaEntry"
                                         Grid.Column="1"
                                         Style="{StaticResource CampoEntry}"
+                                        Text="{Binding Contrasena, Mode=TwoWay}"
                                         Placeholder="Crea una contraseña"
-                                        IsPassword="True"
-                                        TextChanged="OnContrasenaChanged"
+                                        IsPassword="{Binding OcultarContrasena}"
                                         Margin="5,0,0,0"/>
 
+                                    <!-- MOSTRAR / OCULTAR -->
                                     <Grid Grid.Column="2">
+
                                         <Path
                                             x:Name="OjoIcono"
                                             Data="M 2,12 C 7,3 17,3 22,12
                                                   C 17,21 7,21 2,12 Z
                                                   M 12,9 A 3,3 0 1 0 12,15
                                                   A 3,3 0 1 0 12,9"
-                                            Stroke="#665B60"
+                                            Stroke="{Binding ColorOjo}"
                                             StrokeThickness="1.7"
                                             Fill="Transparent"
                                             WidthRequest="22"
@@ -441,10 +501,13 @@
 
                                         <Grid.GestureRecognizers>
                                             <TapGestureRecognizer
-                                                Tapped="OnMostrarContrasenaTapped"/>
+                                                Command="{Binding AlternarContrasenaCommand}"/>
                                         </Grid.GestureRecognizers>
+
                                     </Grid>
+
                                 </Grid>
+
                             </Border>
 
                             <!-- REQUISITOS DE CONTRASEÑA -->
@@ -458,79 +521,107 @@
                                 <VerticalStackLayout Spacing="9">
 
                                     <Grid ColumnDefinitions="*,Auto">
+
                                         <Label
                                             Text="Tu contraseña debe incluir"
                                             FontSize="12"
                                             FontAttributes="Bold"
                                             TextColor="#2D2327"/>
+
                                         <Label
                                             x:Name="ContadorLabel"
                                             Grid.Column="1"
-                                            Text="0/5"
+                                            Text="{Binding ContadorRequisitos}"
                                             FontSize="12"
-                                            TextColor="#D85C89"/>
+                                            TextColor="{Binding ColorContador}"/>
+
                                     </Grid>
 
+                                    <!-- BARRAS DE SEGURIDAD -->
                                     <Grid
                                         ColumnDefinitions="*,*,*,*,*"
                                         ColumnSpacing="4">
+
                                         <BoxView
                                             x:Name="Barra1"
                                             HeightRequest="5"
                                             CornerRadius="3"
-                                            Color="#EADBE1"/>
+                                            Color="{Binding ColorBarra1}"/>
+
                                         <BoxView
                                             x:Name="Barra2"
                                             Grid.Column="1"
                                             HeightRequest="5"
                                             CornerRadius="3"
-                                            Color="#EADBE1"/>
+                                            Color="{Binding ColorBarra2}"/>
+
                                         <BoxView
                                             x:Name="Barra3"
                                             Grid.Column="2"
                                             HeightRequest="5"
                                             CornerRadius="3"
-                                            Color="#EADBE1"/>
+                                            Color="{Binding ColorBarra3}"/>
+
                                         <BoxView
                                             x:Name="Barra4"
                                             Grid.Column="3"
                                             HeightRequest="5"
                                             CornerRadius="3"
-                                            Color="#EADBE1"/>
+                                            Color="{Binding ColorBarra4}"/>
+
                                         <BoxView
                                             x:Name="Barra5"
                                             Grid.Column="4"
                                             HeightRequest="5"
                                             CornerRadius="3"
-                                            Color="#EADBE1"/>
+                                            Color="{Binding ColorBarra5}"/>
+
                                     </Grid>
 
+                                    <!-- REQUISITOS -->
                                     <FlexLayout
                                         Direction="Row"
                                         Wrap="Wrap">
+
                                         <Label
                                             x:Name="ReqLongitud"
-                                            Text="○ De 8 a 20 caracteres"
+                                            Text="{Binding TextoLongitud}"
+                                            TextColor="{Binding ColorLongitud}"
+                                            BackgroundColor="{Binding FondoLongitud}"
                                             Style="{StaticResource RequisitoRegistro}"/>
+
                                         <Label
                                             x:Name="ReqMayuscula"
-                                            Text="○ Una mayúscula"
+                                            Text="{Binding TextoMayuscula}"
+                                            TextColor="{Binding ColorMayuscula}"
+                                            BackgroundColor="{Binding FondoMayuscula}"
                                             Style="{StaticResource RequisitoRegistro}"/>
+
                                         <Label
                                             x:Name="ReqMinuscula"
-                                            Text="○ Una minúscula"
+                                            Text="{Binding TextoMinuscula}"
+                                            TextColor="{Binding ColorMinuscula}"
+                                            BackgroundColor="{Binding FondoMinuscula}"
                                             Style="{StaticResource RequisitoRegistro}"/>
+
                                         <Label
                                             x:Name="ReqNumero"
-                                            Text="○ Un número"
+                                            Text="{Binding TextoNumero}"
+                                            TextColor="{Binding ColorNumero}"
+                                            BackgroundColor="{Binding FondoNumero}"
                                             Style="{StaticResource RequisitoRegistro}"/>
+
                                         <Label
                                             x:Name="ReqEspecial"
-                                            Text="○ Un carácter especial"
+                                            Text="{Binding TextoEspecial}"
+                                            TextColor="{Binding ColorEspecial}"
+                                            BackgroundColor="{Binding FondoEspecial}"
                                             Style="{StaticResource RequisitoRegistro}"/>
+
                                     </FlexLayout>
 
                                 </VerticalStackLayout>
+
                             </Border>
 
                             <!-- CONFIRMAR CONTRASEÑA -->
@@ -565,16 +656,19 @@
                                         x:Name="ConfirmarContrasenaEntry"
                                         Grid.Column="1"
                                         Style="{StaticResource CampoEntry}"
+                                        Text="{Binding ConfirmarContrasena, Mode=TwoWay}"
                                         Placeholder="Repite tu contraseña"
                                         IsPassword="True"
                                         Margin="5,0,0,0"/>
+
                                 </Grid>
+
                             </Border>
 
                             <!-- ALERTA ERROR -->
                             <Border
                                 x:Name="ErrorAlert"
-                                IsVisible="False"
+                                IsVisible="{Binding MostrarError}"
                                 BackgroundColor="#FFFBEB"
                                 Stroke="#E9D5A1"
                                 StrokeShape="RoundRectangle 12"
@@ -598,25 +692,31 @@
                                     <VerticalStackLayout
                                         Grid.Column="1"
                                         Spacing="4">
+
                                         <Label
                                             x:Name="ErrorTitulo"
-                                            Text="No se pudo crear la cuenta"
+                                            Text="{Binding ErrorTitulo}"
                                             FontSize="13"
                                             FontAttributes="Bold"
                                             TextColor="#92400E"/>
+
                                         <Label
                                             x:Name="ErrorMensaje"
+                                            Text="{Binding ErrorMensaje}"
                                             FontSize="12"
                                             TextColor="#92632C"
                                             LineBreakMode="WordWrap"/>
+
                                     </VerticalStackLayout>
+
                                 </Grid>
+
                             </Border>
 
                             <!-- ALERTA ÉXITO -->
                             <Border
                                 x:Name="SuccessAlert"
-                                IsVisible="False"
+                                IsVisible="{Binding MostrarExito}"
                                 BackgroundColor="#F0FDF4"
                                 Stroke="#BBDFC8"
                                 StrokeShape="RoundRectangle 12"
@@ -640,18 +740,24 @@
                                     <VerticalStackLayout
                                         Grid.Column="1"
                                         Spacing="4">
+
                                         <Label
                                             Text="¡Registro exitoso!"
                                             FontSize="13"
                                             FontAttributes="Bold"
                                             TextColor="#166534"/>
+
                                         <Label
                                             x:Name="SuccessMensaje"
+                                            Text="{Binding MensajeExito}"
                                             FontSize="12"
                                             TextColor="#397653"
                                             LineBreakMode="WordWrap"/>
+
                                     </VerticalStackLayout>
+
                                 </Grid>
+
                             </Border>
 
                             <!-- BOTÓN CREAR CUENTA -->
@@ -665,23 +771,27 @@
                                     <LinearGradientBrush
                                         StartPoint="0,0"
                                         EndPoint="1,0">
+
                                         <GradientStop
                                             Color="#D85C89"
                                             Offset="0"/>
+
                                         <GradientStop
                                             Color="#C44B76"
                                             Offset="1"/>
+
                                     </LinearGradientBrush>
                                 </Border.Background>
 
                                 <Button
                                     x:Name="CrearCuentaButton"
                                     Text="Crear cuenta"
-                                    Clicked="OnCrearCuentaClicked"
+                                    Command="{Binding CrearCuentaCommand}"
                                     BackgroundColor="Transparent"
                                     TextColor="White"
                                     FontAttributes="Bold"
                                     FontSize="15"/>
+
                             </Border>
 
                             <!-- TÉRMINOS -->
@@ -693,6 +803,7 @@
                                 Margin="0,12,0,0"/>
 
                         </VerticalStackLayout>
+
                     </Border>
 
                     <!-- PIE -->
@@ -704,7 +815,10 @@
                         Margin="0,16,0,0"/>
 
                 </VerticalStackLayout>
+
             </VerticalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

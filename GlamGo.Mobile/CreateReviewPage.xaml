@@ -3,7 +3,10 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:GlamGo.Mobile.ViewModels"
+    xmlns:models="clr-namespace:GlamGo.Mobile.Models"
     x:Class="GlamGo.Mobile.CreateReviewPage"
+    x:DataType="vm:CreateReviewViewModel"
     BackgroundColor="#FDF3F5"
     Shell.NavBarIsVisible="False">
 
@@ -12,6 +15,7 @@
             Padding="24,28,24,40"
             Spacing="20">
 
+            <!-- VOLVER -->
             <Label
                 Text="← Volver"
                 TextColor="#D85C89"
@@ -19,28 +23,30 @@
                 FontAttributes="Bold">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer
-                        Tapped="OnBackTapped"/>
+                        Command="{Binding VolverCommand}" />
                 </Label.GestureRecognizers>
             </Label>
 
+            <!-- ENCABEZADO -->
             <Label
                 Text="TU EXPERIENCIA"
                 TextColor="#D85C89"
                 FontSize="12"
                 FontAttributes="Bold"
-                CharacterSpacing="2"/>
+                CharacterSpacing="2" />
 
             <Label
                 Text="Califica tu servicio"
                 TextColor="#2D2327"
                 FontSize="28"
-                FontAttributes="Bold"/>
+                FontAttributes="Bold" />
 
             <Label
                 Text="Tu opinión ayuda a otras personas a encontrar su salón ideal."
                 TextColor="#665B60"
-                FontSize="14"/>
+                FontSize="14" />
 
+            <!-- TARJETA -->
             <Border
                 BackgroundColor="White"
                 Stroke="#F0DEE5"
@@ -53,140 +59,175 @@
                         Text="¿Cómo fue tu experiencia?"
                         FontSize="18"
                         FontAttributes="Bold"
-                        TextColor="#2D2327"/>
+                        TextColor="#2D2327" />
 
+                    <!-- ESTRELLAS -->
                     <HorizontalStackLayout
                         HorizontalOptions="Center"
                         Spacing="12">
 
-                        <Label x:Name="Star1"
-                               Text="☆"
-                               FontSize="40"
-                               TextColor="#D85C89">
+                        <Label
+                            Text="{Binding Estrella1}"
+                            FontSize="40"
+                            TextColor="#D85C89">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Tapped="OnStarTapped"
-                                    CommandParameter="1"/>
+                                    Command="{Binding SeleccionarEstrellaCommand}"
+                                    CommandParameter="1" />
                             </Label.GestureRecognizers>
                         </Label>
 
-                        <Label x:Name="Star2"
-                               Text="☆"
-                               FontSize="40"
-                               TextColor="#D85C89">
+                        <Label
+                            Text="{Binding Estrella2}"
+                            FontSize="40"
+                            TextColor="#D85C89">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Tapped="OnStarTapped"
-                                    CommandParameter="2"/>
+                                    Command="{Binding SeleccionarEstrellaCommand}"
+                                    CommandParameter="2" />
                             </Label.GestureRecognizers>
                         </Label>
 
-                        <Label x:Name="Star3"
-                               Text="☆"
-                               FontSize="40"
-                               TextColor="#D85C89">
+                        <Label
+                            Text="{Binding Estrella3}"
+                            FontSize="40"
+                            TextColor="#D85C89">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Tapped="OnStarTapped"
-                                    CommandParameter="3"/>
+                                    Command="{Binding SeleccionarEstrellaCommand}"
+                                    CommandParameter="3" />
                             </Label.GestureRecognizers>
                         </Label>
 
-                        <Label x:Name="Star4"
-                               Text="☆"
-                               FontSize="40"
-                               TextColor="#D85C89">
+                        <Label
+                            Text="{Binding Estrella4}"
+                            FontSize="40"
+                            TextColor="#D85C89">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Tapped="OnStarTapped"
-                                    CommandParameter="4"/>
+                                    Command="{Binding SeleccionarEstrellaCommand}"
+                                    CommandParameter="4" />
                             </Label.GestureRecognizers>
                         </Label>
 
-                        <Label x:Name="Star5"
-                               Text="☆"
-                               FontSize="40"
-                               TextColor="#D85C89">
+                        <Label
+                            Text="{Binding Estrella5}"
+                            FontSize="40"
+                            TextColor="#D85C89">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer
-                                    Tapped="OnStarTapped"
-                                    CommandParameter="5"/>
+                                    Command="{Binding SeleccionarEstrellaCommand}"
+                                    CommandParameter="5" />
                             </Label.GestureRecognizers>
                         </Label>
+
                     </HorizontalStackLayout>
 
                     <Label
-                        x:Name="RatingLabel"
-                        Text="Selecciona de 1 a 5 estrellas"
+                        Text="{Binding CalificacionTexto}"
                         HorizontalTextAlignment="Center"
                         TextColor="#665B60"
-                        FontSize="13"/>
+                        FontSize="13" />
 
+                    <!-- COMENTARIO -->
                     <Label
                         Text="Cuéntanos tu experiencia"
                         TextColor="#2D2327"
-                        FontAttributes="Bold"/>
+                        FontAttributes="Bold" />
 
                     <Editor
-                        x:Name="CommentEditor"
+                        Text="{Binding Comentario, Mode=TwoWay}"
+                        IsReadOnly="{Binding ComentarioSoloLectura}"
                         Placeholder="¿Cómo te atendieron? ¿Te gustó el resultado?"
                         AutoSize="TextChanges"
                         HeightRequest="120"
                         MaxLength="2000"
                         BackgroundColor="#FFF7FA"
                         TextColor="#2D2327"
-                        PlaceholderColor="#99848D"/>
+                        PlaceholderColor="#99848D" />
 
+                    <!-- FOTOGRAFÍAS -->
                     <Label
                         Text="Fotografías de tu experiencia"
                         FontAttributes="Bold"
                         TextColor="#2D2327"
-                        FontSize="16"/>
+                        FontSize="16" />
 
                     <Label
                         Text="Agrega hasta 5 fotografías (JPG, PNG o WEBP, máximo 5 MB por imagen)."
                         TextColor="#665B60"
-                        FontSize="12"/>
+                        FontSize="12" />
 
                     <Button
                         Text="Seleccionar fotografías"
-                        Clicked="OnSelectPhotosClicked"
+                        Command="{Binding SeleccionarFotografiasCommand}"
+                        IsEnabled="{Binding PuedeSeleccionarFotos}"
                         BackgroundColor="#FFF0F5"
                         TextColor="#D85C89"
-                        CornerRadius="12"/>
+                        CornerRadius="12" />
 
                     <Label
-                        x:Name="PhotosCountLabel"
-                        Text="Ninguna fotografía seleccionada"
+                        Text="{Binding FotografiasTexto}"
                         FontSize="12"
-                        TextColor="#665B60"/>
+                        TextColor="#665B60" />
 
+                    <!-- VISTA PREVIA -->
                     <FlexLayout
-                        x:Name="PhotosPreview"
                         Wrap="Wrap"
                         Direction="Row"
                         JustifyContent="Start"
-                        AlignItems="Start"/>
+                        AlignItems="Start"
+                        BindableLayout.ItemsSource="{Binding Fotografias}">
 
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate
+                                x:DataType="models:ReviewPhotoPreview">
+
+                                <VerticalStackLayout
+                                    Spacing="5"
+                                    Margin="0,0,10,10"
+                                    WidthRequest="100">
+
+                                    <Image
+                                        Source="{Binding Imagen}"
+                                        WidthRequest="100"
+                                        HeightRequest="100"
+                                        Aspect="AspectFill" />
+
+                                    <Label
+                                        Text="{Binding Nombre}"
+                                        FontSize="11"
+                                        TextColor="#665B60"
+                                        LineBreakMode="TailTruncation"
+                                        WidthRequest="100" />
+
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </FlexLayout>
+
+                    <!-- PUBLICANDO -->
                     <ActivityIndicator
-                        x:Name="PublishingIndicator"
                         Color="#D85C89"
-                        IsRunning="False"
-                        IsVisible="False"/>
+                        IsRunning="{Binding IsPublishing}"
+                        IsVisible="{Binding IsPublishing}" />
 
+                    <!-- PUBLICAR -->
                     <Button
-                        x:Name="PublishButton"
-                        Text="Publicar reseña"
-                        Clicked="OnPublishClicked"
+                        Text="{Binding PublicarTexto}"
+                        Command="{Binding PublicarCommand}"
+                        IsEnabled="{Binding PuedePublicar}"
                         BackgroundColor="#D85C89"
                         TextColor="White"
                         FontAttributes="Bold"
                         HeightRequest="52"
-                        CornerRadius="14"/>
+                        CornerRadius="14" />
 
                 </VerticalStackLayout>
             </Border>
 
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

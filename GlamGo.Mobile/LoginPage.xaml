@@ -458,12 +458,21 @@
                                     VerticalOptions="Center"/>
                             </Grid>
 
+                            
                             <Label
                                 Text="¿Olvidaste la contraseña?"
                                 FontSize="13"
                                 TextColor="#D85C89"
                                 HorizontalTextAlignment="End"
-                                Margin="0,3,0,12"/>
+                                Margin="0,3,0,12">
+
+                                <Label.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Tapped="OnForgotPasswordTapped"/>
+                                </Label.GestureRecognizers>
+
+                            </Label>
+
 
                             <!-- ERROR -->
                             <Border

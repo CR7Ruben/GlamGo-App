@@ -19,6 +19,10 @@ public partial class AppShell : Shell
             typeof(RegisterPage));
 
         Routing.RegisterRoute(
+            nameof(ForgotPasswordPage),
+            typeof(ForgotPasswordPage));
+
+        Routing.RegisterRoute(
             nameof(HomePage),
             typeof(HomePage));
 

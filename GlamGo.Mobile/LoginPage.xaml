@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -10,8 +10,7 @@
     Shell.NavBarIsVisible="False">
 
     <ContentPage.Resources>
-        <Style x:Key="RequisitoStyle"
-               TargetType="Label">
+        <Style x:Key="RequisitoStyle" TargetType="Label">
             <Setter Property="FontSize" Value="10"/>
             <Setter Property="TextColor" Value="#665B60"/>
             <Setter Property="BackgroundColor" Value="#FFFFFF"/>
@@ -23,7 +22,7 @@
     <ScrollView>
         <VerticalStackLayout Spacing="0">
 
-            <!-- ENCABEZADO ROSA -->
+            <!-- ENCABEZADO -->
             <VerticalStackLayout
                 BackgroundColor="#FBE3EB"
                 Spacing="0">
@@ -139,7 +138,6 @@
                                 HeightRequest="20"
                                 HorizontalTextAlignment="Center"
                                 VerticalTextAlignment="Center">
-
                                 <Label.Clip>
                                     <EllipseGeometry
                                         Center="10,10"
@@ -170,7 +168,6 @@
                                 HeightRequest="20"
                                 HorizontalTextAlignment="Center"
                                 VerticalTextAlignment="Center">
-
                                 <Label.Clip>
                                     <EllipseGeometry
                                         Center="10,10"
@@ -201,7 +198,6 @@
                                 HeightRequest="20"
                                 HorizontalTextAlignment="Center"
                                 VerticalTextAlignment="Center">
-
                                 <Label.Clip>
                                     <EllipseGeometry
                                         Center="10,10"
@@ -217,7 +213,6 @@
                                 TextColor="#2D2327"
                                 VerticalOptions="Center"/>
                         </Grid>
-
                     </VerticalStackLayout>
                 </VerticalStackLayout>
             </VerticalStackLayout>
@@ -276,7 +271,7 @@
                         </VerticalStackLayout>
                     </Grid>
 
-                    <!-- TARJETA -->
+                    <!-- TARJETA LOGIN -->
                     <Border
                         BackgroundColor="#FFFFFF"
                         Stroke="#F4E2E9"
@@ -371,7 +366,7 @@
                                         FontSize="13"
                                         Margin="5,0,0,0"/>
 
-                                    <!-- MOSTRAR / OCULTAR -->
+                                    <!-- MOSTRAR CONTRASEÑA -->
                                     <Grid Grid.Column="2">
 
                                         <Path
@@ -490,7 +485,7 @@
                                 </VerticalStackLayout>
                             </Border>
 
-                            <!-- RECORDAR CORREO -->
+                            <!-- RECORDAR CORREO Y CONTRASEÑA -->
                             <Grid
                                 ColumnDefinitions="Auto,*"
                                 ColumnSpacing="6"
@@ -503,7 +498,7 @@
 
                                 <Label
                                     Grid.Column="1"
-                                    Text="Recordar mi correo"
+                                    Text="Recordar correo y contraseña"
                                     FontSize="13"
                                     TextColor="#2D2327"
                                     VerticalOptions="Center"/>

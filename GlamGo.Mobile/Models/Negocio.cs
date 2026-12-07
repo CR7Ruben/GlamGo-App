@@ -32,6 +32,12 @@ public class Negocio
     [JsonPropertyName("portada_url")]
     public string? PortadaUrl { get; set; }
 
+    [JsonPropertyName("calificacion_promedio")]
+    public double? CalificacionPromedio { get; set; }
+
+    [JsonPropertyName("total_resenas")]
+    public int? TotalResenas { get; set; }
+
     [JsonPropertyName("categorias")]
     public List<Categoria> Categorias { get; set; } = new();
 
@@ -41,11 +47,13 @@ public class Negocio
             ? Eslogan
             : !string.IsNullOrWhiteSpace(Descripcion)
                 ? Descripcion
-                : "Descubre sus servicios de belleza";
+                : "Servicios de belleza y bienestar";
 
     [JsonIgnore]
     public string UbicacionVisible =>
         !string.IsNullOrWhiteSpace(Ciudad)
             ? Ciudad
-            : "Ubicación no especificada";
+            : !string.IsNullOrWhiteSpace(Direccion)
+                ? Direccion
+                : "Ubicación no especificada";
 }

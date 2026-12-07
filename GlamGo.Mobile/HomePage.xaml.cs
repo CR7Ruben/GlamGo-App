@@ -1,4 +1,3 @@
-using System;
 using GlamGo.Mobile.ViewModels;
 
 namespace GlamGo.Mobile;

@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using GlamGo.Mobile.Services;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;
+using Microsoft.Maui.Storage;
 
 namespace GlamGo.Mobile.ViewModels;
 
@@ -14,10 +15,24 @@ public partial class LoginViewModel : ObservableObject
 {
     private readonly ApiService _apiService;
 
-    private static readonly Color Rosa = Color.FromArgb("#C65C88");
-    private static readonly Color Gris = Color.FromArgb("#786D73");
-    private static readonly Color GrisOjo = Color.FromArgb("#776A71");
-    private static readonly Color BarraInactiva = Color.FromArgb("#EADBE1");
+    private const string ClaveCorreo = "glamgo_login_correo";
+    private const string ClaveContrasena = "glamgo_login_contrasena";
+    private const string ClaveRecordar = "glamgo_login_recordar";
+
+    private bool _cargandoCredenciales;
+    private bool _credencialesCargadas;
+
+    private static readonly Color Rosa =
+        Color.FromArgb("#C65C88");
+
+    private static readonly Color Gris =
+        Color.FromArgb("#786D73");
+
+    private static readonly Color GrisOjo =
+        Color.FromArgb("#776A71");
+
+    private static readonly Color BarraInactiva =
+        Color.FromArgb("#EADBE1");
 
     [ObservableProperty]
     private string correo = string.Empty;
@@ -48,8 +63,124 @@ public partial class LoginViewModel : ObservableObject
         _apiService = apiService;
     }
 
+    // RECORDAR CREDENCIALES
+
+    public async Task CargarCredencialesGuardadasAsync()
+    {
+        if (_credencialesCargadas)
+            return;
+
+        _cargandoCredenciales = true;
+
+        try
+        {
+            string? recordar =
+                await SecureStorage.Default.GetAsync(
+                    ClaveRecordar);
+
+            if (recordar != "true")
+            {
+                RecordarCorreo = false;
+                _credencialesCargadas = true;
+                return;
+            }
+
+            string? correoGuardado =
+                await SecureStorage.Default.GetAsync(
+                    ClaveCorreo);
+
+            string? contrasenaGuardada =
+                await SecureStorage.Default.GetAsync(
+                    ClaveContrasena);
+
+            if (string.IsNullOrWhiteSpace(correoGuardado) ||
+                string.IsNullOrEmpty(contrasenaGuardada))
+            {
+                RecordarCorreo = false;
+                _credencialesCargadas = true;
+                return;
+            }
+
+            Correo = correoGuardado;
+            Contrasena = contrasenaGuardada;
+            RecordarCorreo = true;
+
+            _credencialesCargadas = true;
+        }
+        catch (Exception)
+        {
+            RecordarCorreo = false;
+            _credencialesCargadas = true;
+        }
+        finally
+        {
+            _cargandoCredenciales = false;
+        }
+    }
+
+    private async Task GuardarCredencialesAsync(
+        string email,
+        string password)
+    {
+        if (RecordarCorreo)
+        {
+            await SecureStorage.Default.SetAsync(
+                ClaveCorreo,
+                email);
+
+            await SecureStorage.Default.SetAsync(
+                ClaveContrasena,
+                password);
+
+            // Se escribe al final para que el indicador
+            // solo se active cuando ambos datos estén guardados.
+            await SecureStorage.Default.SetAsync(
+                ClaveRecordar,
+                "true");
+        }
+        else
+        {
+            EliminarCredencialesGuardadas();
+        }
+    }
+
+    private static void EliminarCredencialesGuardadas()
+    {
+        SecureStorage.Default.Remove(ClaveRecordar);
+        SecureStorage.Default.Remove(ClaveCorreo);
+        SecureStorage.Default.Remove(ClaveContrasena);
+    }
+
+    partial void OnRecordarCorreoChanged(bool value)
+    {
+        if (_cargandoCredenciales)
+            return;
+
+        if (!value)
+        {
+            try
+            {
+                EliminarCredencialesGuardadas();
+            }
+            catch (Exception)
+            {
+                // No se bloquea la pantalla si falla
+                // el almacenamiento del dispositivo.
+            }
+        }
+    }
+
+    // MOSTRAR Y OCULTAR CONTRASEÑA
+
     public Color ColorOjo =>
         OcultarContrasena ? GrisOjo : Rosa;
+
+    partial void OnOcultarContrasenaChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ColorOjo));
+    }
+
+    // REQUISITOS DE CONTRASEÑA
 
     private bool[] Requisitos()
     {
@@ -137,10 +268,7 @@ public partial class LoginViewModel : ObservableObject
         MostrarError = false;
     }
 
-    partial void OnOcultarContrasenaChanged(bool value)
-    {
-        OnPropertyChanged(nameof(ColorOjo));
-    }
+    // MENSAJES DE ERROR
 
     private void EstablecerError(string titulo, string mensaje)
     {
@@ -148,6 +276,8 @@ public partial class LoginViewModel : ObservableObject
         ErrorMensaje = mensaje;
         MostrarError = true;
     }
+
+    // INICIAR SESIÓN
 
     [RelayCommand]
     private async Task IniciarSesionAsync()
@@ -196,6 +326,19 @@ public partial class LoginViewModel : ObservableObject
                 return;
             }
 
+            // Guardar solo después de autenticar correctamente.
+            try
+            {
+                await GuardarCredencialesAsync(
+                    email,
+                    password);
+            }
+            catch (Exception)
+            {
+                // El inicio de sesión debe continuar aunque
+                // el almacenamiento seguro no esté disponible.
+            }
+
             await Shell.Current.GoToAsync(
                 nameof(HomePage));
         }
@@ -211,6 +354,8 @@ public partial class LoginViewModel : ObservableObject
             IniciandoSesion = false;
         }
     }
+
+    // COMANDOS DE NAVEGACIÓN
 
     [RelayCommand]
     private void AlternarContrasena()

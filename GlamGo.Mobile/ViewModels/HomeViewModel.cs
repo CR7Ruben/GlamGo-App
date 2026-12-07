@@ -1,11 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.Linq;
-using System.Net.Http;
-using System.Text;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -20,23 +16,48 @@ public partial class HomeViewModel : ObservableObject
 {
     private readonly ApiService _api;
     private readonly FavoritosService _favoritos;
+    private readonly BusquedaNegociosService _busqueda;
 
-    private List<Categoria> _categorias = new();
     private HashSet<int> _idsFavoritos = new();
+    private int? _categoriaId;
 
-    private string _categoriaSeleccionada = "";
-    private CancellationTokenSource? _busquedaCancelacion;
+    private CancellationTokenSource? _cancelacion;
     private int _numeroConsulta;
 
     private bool _inicializado;
-    private bool _cambiandoFavorito;
     private bool _suprimirBusqueda;
+    private bool _cambiandoFavorito;
 
     public ObservableCollection<NegocioTarjeta> Negocios { get; }
         = new();
 
+    public ObservableCollection<Categoria> Categorias { get; }
+        = new();
+
+    public List<string> OpcionesOrden { get; } = new()
+    {
+        "Nombre",
+        "Mejor calificación"
+    };
+
+    public List<string> OpcionesCalificacion { get; } = new()
+    {
+        "Todas",
+        "4+ estrellas",
+        "4.5+ estrellas"
+    };
+
     [ObservableProperty]
     private string textoBusqueda = "";
+
+    [ObservableProperty]
+    private string ordenSeleccionado = "Nombre";
+
+    [ObservableProperty]
+    private string calificacionSeleccionada = "Todas";
+
+    [ObservableProperty]
+    private bool mostrarFiltros;
 
     [ObservableProperty]
     private bool cargando;
@@ -45,21 +66,25 @@ public partial class HomeViewModel : ObservableObject
     private bool mostrarNegocios;
 
     [ObservableProperty]
-    private bool mostrarVacio = true;
+    private bool mostrarVacio;
 
     [ObservableProperty]
-    private bool mostrarEstadoBusqueda;
+    private string tituloVacio = "";
+
+    [ObservableProperty]
+    private string descripcionVacio = "";
 
     [ObservableProperty]
     private string estadoBusqueda = "";
 
     [ObservableProperty]
-    private string tituloVacio =
-        "Próximamente, salones para ti";
+    private string avisoFiltros = "";
 
     [ObservableProperty]
-    private string descripcionVacio =
-        "Aquí aparecerán los negocios disponibles.";
+    private bool mostrarEstadoBusqueda;
+
+    [ObservableProperty]
+    private string categoriaActual = "Todas las categorías";
 
     public HomeViewModel(
         ApiService api,
@@ -67,85 +92,152 @@ public partial class HomeViewModel : ObservableObject
     {
         _api = api;
         _favoritos = favoritos;
+        _busqueda = new BusquedaNegociosService();
     }
 
-    // =====================================
     // INICIALIZACIÓN
-    // =====================================
 
     public async Task InicializarAsync()
     {
-        if (_inicializado)
+        if (!_inicializado)
         {
-            await CargarFavoritosAsync();
-            return;
+            _inicializado = true;
+
+            try
+            {
+                var categorias =
+                    await _api.ObtenerCategoriasAsync();
+
+                Categorias.Clear();
+
+                foreach (var categoria in categorias)
+                    Categorias.Add(categoria);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "Error de categorías: " + ex);
+            }
         }
 
-        _inicializado = true;
-
         await CargarFavoritosAsync();
+        await ActualizarNegociosAsync();
+    }
+
+    // BÚSQUEDA
+
+    partial void OnTextoBusquedaChanged(string value)
+    {
+        if (!_suprimirBusqueda)
+            _ = BuscarConEsperaAsync();
+    }
+
+    private async Task BuscarConEsperaAsync()
+    {
+        _cancelacion?.Cancel();
+
+        var actual = new CancellationTokenSource();
+        _cancelacion = actual;
 
         try
         {
-            _categorias = await _api.ObtenerCategoriasAsync();
+            await Task.Delay(400, actual.Token);
+
+            if (!actual.IsCancellationRequested)
+                await ActualizarNegociosAsync();
         }
-        catch
+        catch (OperationCanceledException)
         {
-            _categorias = new List<Categoria>();
+        }
+        finally
+        {
+            if (ReferenceEquals(_cancelacion, actual))
+                _cancelacion = null;
+
+            actual.Dispose();
+        }
+    }
+
+    // FILTROS
+
+    [RelayCommand]
+    private void AlternarFiltros()
+    {
+        MostrarFiltros = !MostrarFiltros;
+    }
+
+    partial void OnOrdenSeleccionadoChanged(string value)
+    {
+        if (_inicializado)
+            _ = ActualizarNegociosAsync();
+    }
+
+    partial void OnCalificacionSeleccionadaChanged(string value)
+    {
+        if (_inicializado)
+            _ = ActualizarNegociosAsync();
+    }
+
+    [RelayCommand]
+    private async Task LimpiarFiltrosAsync()
+    {
+        _inicializado = false;
+
+        OrdenSeleccionado = "Nombre";
+        CalificacionSeleccionada = "Todas";
+
+        _inicializado = true;
+
+        await ActualizarNegociosAsync();
+    }
+
+    [RelayCommand]
+    private async Task SeleccionarCategoriaAsync(int categoriaId)
+    {
+        if (_categoriaId == categoriaId)
+        {
+            _categoriaId = null;
+            CategoriaActual = "Todas las categorías";
+        }
+        else
+        {
+            _categoriaId = categoriaId;
+
+            var categoria = Categorias.FirstOrDefault(
+                c => c.Id == categoriaId);
+
+            CategoriaActual = categoria?.Nombre
+                ?? "Categoría seleccionada";
         }
 
         await ActualizarNegociosAsync();
     }
 
-    // =====================================
-    // BÚSQUEDA AUTOMÁTICA
-    // =====================================
-
-    partial void OnTextoBusquedaChanged(string value)
+    [RelayCommand]
+    private async Task ExplorarAsync()
     {
-        if (_suprimirBusqueda)
-            return;
+        _cancelacion?.Cancel();
 
-        _ = BuscarConEsperaAsync();
+        _suprimirBusqueda = true;
+        TextoBusqueda = "";
+        _suprimirBusqueda = false;
+
+        _categoriaId = null;
+        CategoriaActual = "Todas las categorías";
+
+        _inicializado = false;
+        OrdenSeleccionado = "Nombre";
+        CalificacionSeleccionada = "Todas";
+        _inicializado = true;
+
+        await ActualizarNegociosAsync();
     }
 
-    private async Task BuscarConEsperaAsync()
-    {
-        _busquedaCancelacion?.Cancel();
-
-        var cancelacion = new CancellationTokenSource();
-        _busquedaCancelacion = cancelacion;
-
-        try
-        {
-            await Task.Delay(350, cancelacion.Token);
-
-            if (!cancelacion.IsCancellationRequested)
-                await ActualizarNegociosAsync();
-        }
-        catch (OperationCanceledException)
-        {
-            // Se escribió una nueva búsqueda.
-        }
-        finally
-        {
-            if (ReferenceEquals(_busquedaCancelacion, cancelacion))
-                _busquedaCancelacion = null;
-
-            cancelacion.Dispose();
-        }
-    }
-
-    // =====================================
     // CONSULTAR NEGOCIOS
-    // =====================================
 
     private async Task ActualizarNegociosAsync()
     {
         int consultaActual = ++_numeroConsulta;
-
-        string texto = TextoBusqueda?.Trim() ?? "";
-        string categoria = _categoriaSeleccionada;
 
         Cargando = true;
         MostrarNegocios = false;
@@ -153,56 +245,59 @@ public partial class HomeViewModel : ObservableObject
 
         try
         {
-            List<Negocio> resultados;
+            string ordenApi =
+                OrdenSeleccionado == "Mejor calificación"
+                    ? "calificacion"
+                    : "nombre";
 
-            if (string.IsNullOrWhiteSpace(texto) &&
-                string.IsNullOrWhiteSpace(categoria))
-            {
-                resultados = await _api.ObtenerNegociosAsync();
-            }
-            else
-            {
-                int? categoriaId = null;
-
-                if (!string.IsNullOrWhiteSpace(categoria))
-                {
-                    var encontrada = _categorias.FirstOrDefault(
-                        c => Normalizar(c.Nombre) ==
-                             Normalizar(categoria));
-
-                    if (encontrada == null)
-                    {
-                        if (consultaActual != _numeroConsulta)
-                            return;
-
-                        EstablecerVacio(
-                            "Categoría no disponible",
-                            $"No encontramos la categoría {categoria}.");
-
-                        return;
-                    }
-
-                    categoriaId = encontrada.Id;
-                }
-
-                resultados = await _api.BuscarNegociosAsync(
-                    texto,
-                    categoriaId);
-            }
+            var resultados = await _busqueda.BuscarAsync(
+                TextoBusqueda?.Trim() ?? "",
+                _categoriaId,
+                ordenApi);
 
             if (consultaActual != _numeroConsulta)
                 return;
 
+            double minimo = CalificacionSeleccionada switch
+            {
+                "4+ estrellas" => 4.0,
+                "4.5+ estrellas" => 4.5,
+                _ => 0.0
+            };
+
+            IEnumerable<Negocio> filtrados = resultados;
+
+            if (minimo > 0)
+            {
+                filtrados = filtrados.Where(n =>
+                    n.CalificacionPromedio.HasValue &&
+                    n.TotalResenas.GetValueOrDefault() > 0 &&
+                    n.CalificacionPromedio.Value >= minimo);
+            }
+
+            if (OrdenSeleccionado == "Mejor calificación")
+            {
+                filtrados = filtrados
+                    .OrderByDescending(n =>
+                        n.CalificacionPromedio ?? 0)
+                    .ThenByDescending(n =>
+                        n.TotalResenas ?? 0)
+                    .ThenBy(n => n.Nombre);
+            }
+            else
+            {
+                filtrados = filtrados.OrderBy(n => n.Nombre);
+            }
+
             Negocios.Clear();
 
-            foreach (var negocio in resultados)
+            foreach (var negocio in filtrados)
             {
-                var tarjeta = new NegocioTarjeta(negocio)
+                Negocios.Add(new NegocioTarjeta(negocio)
                 {
-                    EsFavorito = _idsFavoritos.Contains(negocio.Id)
-                };
-
-                Negocios.Add(tarjeta);
+                    EsFavorito =
+                        _idsFavoritos.Contains(negocio.Id)
+                });
             }
 
             MostrarNegocios = Negocios.Count > 0;
@@ -211,42 +306,44 @@ public partial class HomeViewModel : ObservableObject
             if (Negocios.Count == 0)
             {
                 EstablecerVacio(
-                    "No encontramos negocios",
-                    "Prueba otra búsqueda o categoría. " +
-                    "También puede que aún no haya negocios registrados.");
+                    "No encontramos resultados",
+                    "Prueba con otro nombre, categoría o calificación.");
             }
 
-            bool hayFiltro =
-                !string.IsNullOrWhiteSpace(texto) ||
-                !string.IsNullOrWhiteSpace(categoria);
+            bool hayFiltros =
+                !string.IsNullOrWhiteSpace(TextoBusqueda) ||
+                _categoriaId.HasValue ||
+                OrdenSeleccionado != "Nombre" ||
+                CalificacionSeleccionada != "Todas";
 
-            MostrarEstadoBusqueda = hayFiltro;
+            MostrarEstadoBusqueda = hayFiltros;
 
             EstadoBusqueda = Negocios.Count == 1
                 ? "1 negocio encontrado"
                 : $"{Negocios.Count} negocios encontrados";
+
+            AvisoFiltros = "";
+
+            if (minimo > 0 &&
+                resultados.Count > 0 &&
+                resultados.All(n =>
+                    n.TotalResenas.GetValueOrDefault() == 0))
+            {
+                AvisoFiltros =
+                    "Los negocios todavía no tienen reseñas.";
+            }
         }
-        catch (Exception ex) when (
-            ex is HttpRequestException or
-            TaskCanceledException or
-            JsonException or
-            InvalidOperationException)
+        catch (Exception ex)
         {
             if (consultaActual != _numeroConsulta)
                 return;
+
+            System.Diagnostics.Debug.WriteLine(
+                "Error de búsqueda: " + ex);
 
             EstablecerVacio(
                 "No pudimos cargar los negocios",
-                "Revisa tu conexión a internet e inténtalo de nuevo.");
-        }
-        catch
-        {
-            if (consultaActual != _numeroConsulta)
-                return;
-
-            EstablecerVacio(
-                "Ocurrió un problema",
-                "No se pudo consultar el catálogo.");
+                "Comprueba tu conexión a internet.");
         }
         finally
         {
@@ -263,80 +360,13 @@ public partial class HomeViewModel : ObservableObject
 
         MostrarNegocios = false;
         MostrarVacio = true;
+        MostrarEstadoBusqueda = false;
 
         TituloVacio = titulo;
         DescripcionVacio = descripcion;
-
-        MostrarEstadoBusqueda = false;
     }
 
-    // =====================================
-    // CATEGORÍAS
-    // =====================================
-
-    [RelayCommand]
-    private async Task SeleccionarCategoriaAsync(string? categoria)
-    {
-        if (string.IsNullOrWhiteSpace(categoria))
-            return;
-
-        _categoriaSeleccionada =
-            Normalizar(_categoriaSeleccionada) ==
-            Normalizar(categoria)
-                ? ""
-                : categoria;
-
-        LimpiarBusqueda();
-
-        await ActualizarNegociosAsync();
-    }
-
-    [RelayCommand]
-    private async Task ExplorarAsync()
-    {
-        _categoriaSeleccionada = "";
-
-        LimpiarBusqueda();
-
-        await ActualizarNegociosAsync();
-    }
-
-    private void LimpiarBusqueda()
-    {
-        _busquedaCancelacion?.Cancel();
-
-        // Evita una segunda consulta automática
-        // cuando limpiamos el Entry.
-        _suprimirBusqueda = true;
-
-        try
-        {
-            TextoBusqueda = "";
-        }
-        finally
-        {
-            _suprimirBusqueda = false;
-        }
-    }
-
-    private static string Normalizar(string? valor)
-    {
-        string texto = (valor ?? "")
-            .Trim()
-            .ToLowerInvariant()
-            .Normalize(NormalizationForm.FormD);
-
-        var caracteres = texto.Where(
-            c => CharUnicodeInfo.GetUnicodeCategory(c)
-                 != UnicodeCategory.NonSpacingMark);
-
-        return new string(caracteres.ToArray())
-            .Normalize(NormalizationForm.FormC);
-    }
-
-    // =====================================
     // FAVORITOS
-    // =====================================
 
     private async Task CargarFavoritosAsync()
     {
@@ -354,10 +384,10 @@ public partial class HomeViewModel : ObservableObject
                     _idsFavoritos.Contains(negocio.Id);
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // Un error de favoritos no bloquea
-            // el catálogo de salones.
+            System.Diagnostics.Debug.WriteLine(
+                "Error de favoritos: " + ex);
         }
     }
 
@@ -417,14 +447,12 @@ public partial class HomeViewModel : ObservableObject
         catch (Exception ex)
         {
             await MostrarAlertaAsync(
-                "Mis favoritos",
+                "Favoritos",
                 ex.Message);
         }
     }
 
-    // =====================================
-    // VER SERVICIOS
-    // =====================================
+    // NAVEGACIÓN
 
     [RelayCommand]
     private async Task VerServiciosAsync(int negocioId)
@@ -434,17 +462,13 @@ public partial class HomeViewModel : ObservableObject
             await Shell.Current.GoToAsync(
                 $"{nameof(SalonDetailPage)}?negocioId={negocioId}");
         }
-        catch
+        catch (Exception ex)
         {
             await MostrarAlertaAsync(
                 "Servicios",
-                "No fue posible abrir los detalles del salón.");
+                ex.Message);
         }
     }
-
-    // =====================================
-    // MIS CITAS
-    // =====================================
 
     [RelayCommand]
     private async Task AbrirMisCitasAsync()
@@ -454,17 +478,13 @@ public partial class HomeViewModel : ObservableObject
             await Shell.Current.GoToAsync(
                 nameof(MyAppointmentsPage));
         }
-        catch
+        catch (Exception ex)
         {
             await MostrarAlertaAsync(
                 "Mis citas",
-                "No fue posible abrir la pantalla de citas.");
+                ex.Message);
         }
     }
-
-    // =====================================
-    // MI CUENTA
-    // =====================================
 
     [RelayCommand]
     private async Task AbrirMiCuentaAsync()
@@ -480,19 +500,6 @@ public partial class HomeViewModel : ObservableObject
                 "Mi cuenta",
                 ex.Message);
         }
-    }
-
-    // =====================================
-    // NOTIFICACIONES
-    // =====================================
-
-    [RelayCommand]
-    private async Task MostrarNotificacionesAsync()
-    {
-        await MostrarAlertaAsync(
-            "Notificaciones",
-            "Próximamente podrás consultar " +
-            "las novedades de tus reservaciones.");
     }
 
     private static async Task MostrarAlertaAsync(

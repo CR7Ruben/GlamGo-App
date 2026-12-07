@@ -325,78 +325,107 @@ public class ApiService
     // GET /api/businesses/search
     // ==========================================
 
-    public async Task<List<Negocio>> BuscarNegociosAsync(
-        string busqueda = "",
-        int? categoriaId = null)
-    {
-        var parametros = new List<string>
+    
+        public async Task<List<Negocio>> BuscarNegociosAsync(
+            string busqueda = "",
+            int? categoriaId = null)
         {
-            "page=1",
-            "limit=50"
-        };
-
-        // Buscar por nombre o servicio
-        if (!string.IsNullOrWhiteSpace(busqueda))
-        {
-            parametros.Add(
-                "search=" +
-                Uri.EscapeDataString(busqueda.Trim())
-            );
+            return await BuscarNegociosFiltradosAsync(
+                busqueda,
+                categoriaId,
+                "nombre");
         }
 
-        // Filtrar por categoría
-        if (categoriaId.HasValue)
+        public async Task<List<Negocio>> BuscarNegociosFiltradosAsync(
+            string busqueda = "",
+            int? categoriaId = null,
+            string orden = "nombre")
         {
-            parametros.Add(
-                "categoria_id=" + categoriaId.Value
-            );
+            var todos = new List<Negocio>();
+            const int limite = 50;
+            int pagina = 1;
+            int totalPaginas;
+
+            do
+            {
+                var parametros = new List<string>
+                {
+                    $"page={pagina}",
+                    $"limit={limite}",
+                    "orden=" + (orden == "calificacion"
+                        ? "calificacion"
+                        : "nombre")
+                };
+
+                if (!string.IsNullOrWhiteSpace(busqueda))
+                {
+                    parametros.Add(
+                        "search=" +
+                        Uri.EscapeDataString(busqueda.Trim()));
+                }
+
+                if (categoriaId.HasValue)
+                {
+                    parametros.Add(
+                        $"categoria_id={categoriaId.Value}");
+                }
+
+                string ruta = "api/businesses/search?" +
+                            string.Join("&", parametros);
+
+                using var respuesta =
+                    await _httpClient.GetAsync(ruta);
+
+                respuesta.EnsureSuccessStatusCode();
+
+                using var documento = await respuesta.Content
+                    .ReadFromJsonAsync<JsonDocument>();
+
+                        if (documento == null)
+                    throw new JsonException(
+                        "La API devolvió una respuesta vacía.");
+
+                var raiz = documento.RootElement;
+
+                if (!RespuestaExitosa(raiz))
+                {
+                    throw new Exception(
+                        ObtenerMensaje(
+                            raiz,
+                            "No se pudo realizar la búsqueda."));
+                }
+
+                if (!raiz.TryGetProperty("data", out var data) ||
+                    !data.TryGetProperty("negocios", out var lista) ||
+                    lista.ValueKind != JsonValueKind.Array)
+                {
+                    throw new JsonException(
+                        "La API no devolvió una lista válida.");
+                }
+
+                var negocios =
+                    lista.Deserialize<List<Negocio>>()
+                    ?? new List<Negocio>();
+
+                todos.AddRange(negocios);
+
+                totalPaginas = 1;
+
+                if (data.TryGetProperty(
+                        "total_pages",
+                        out var totalJson) &&
+                    totalJson.TryGetInt32(out int total))
+                {
+                    totalPaginas = total;
+                }
+
+                pagina++;
+
+            } while (pagina <= totalPaginas);
+
+            return todos;
         }
 
-        string ruta = "api/businesses/search?"
-            + string.Join("&", parametros);
-
-        using var respuesta = await _httpClient.GetAsync(ruta);
-
-        respuesta.EnsureSuccessStatusCode();
-
-        using var documento = await respuesta.Content
-            .ReadFromJsonAsync<JsonDocument>();
-
-        if (documento == null)
-        {
-            throw new Exception(
-                "La API devolvió una respuesta vacía."
-            );
-        }
-
-        var raiz = documento.RootElement;
-
-        if (!RespuestaExitosa(raiz))
-        {
-            throw new Exception(
-                ObtenerMensaje(raiz,
-                    "No se pudo realizar la búsqueda.")
-            );
-        }
-
-        if (!raiz.TryGetProperty("data", out var data) ||
-            !data.TryGetProperty("negocios", out var negocios))
-        {
-            throw new Exception(
-                "La respuesta no contiene resultados de búsqueda."
-            );
-        }
-
-        if (negocios.ValueKind != JsonValueKind.Array)
-        {
-            throw new JsonException(
-                "El formato de los resultados no es válido."
-            );
-        }
-
-        return negocios.Deserialize<List<Negocio>>()
-            ?? new List<Negocio>();
-    }
 
     // ==========================================
     // MÉTODOS AUXILIARES

@@ -32,6 +32,10 @@ public partial class MyAppointmentsViewModel : ObservableObject
     private bool _cargando;
     private bool _cancelando;
     private bool _procesandoPago;
+    private bool _actualizandoAlRegresar;
+
+    // Identifica la cita cuyo Checkout se abrió.
+    private int? _citaPendienteDeVerificacion;
 
     public ObservableCollection<CitaCliente> CitasProximas { get; } = new();
     public ObservableCollection<CitaCliente> CitasHistorial { get; } = new();
@@ -88,13 +92,13 @@ public partial class MyAppointmentsViewModel : ObservableObject
 
     public Color ColorFondoHistorial =>
         MostrarHistorial
-            ? Color.FromArgb("#D85C89")
+            ? Colors.White
             : Color.FromArgb("#FFF0F5");
 
     public Color ColorTextoHistorial =>
         MostrarHistorial
-            ? Colors.White
-            : Color.FromArgb("#D85C89");
+            ? Color.FromArgb("#D85C89")
+            : Colors.White;
 
     public MyAppointmentsViewModel(HttpClient http)
     {
@@ -158,7 +162,9 @@ public partial class MyAppointmentsViewModel : ObservableObject
             var citas = new List<CitaCliente>();
 
             foreach (var item in datos.EnumerateArray())
+            {
                 citas.Add(ConvertirCita(item));
+            }
 
             _todasLasCitas = citas;
 
@@ -191,8 +197,10 @@ public partial class MyAppointmentsViewModel : ObservableObject
             await SecureStorage.Default.GetAsync("auth_token");
 
         if (string.IsNullOrWhiteSpace(token))
+        {
             throw new Exception(
                 "Debes iniciar sesión para consultar tus citas.");
+        }
 
         return token;
     }
@@ -257,14 +265,17 @@ public partial class MyAppointmentsViewModel : ObservableObject
 
         int totalPaginas = Math.Max(
             1,
-            (int)Math.Ceiling(citas.Count / (double)CitasPorPagina));
+            (int)Math.Ceiling(
+                citas.Count / (double)CitasPorPagina));
 
         int paginaActual = MostrarHistorial
             ? _paginaHistorial
             : _paginaProximas;
 
         paginaActual = Math.Clamp(
-            paginaActual, 1, totalPaginas);
+            paginaActual,
+            1,
+            totalPaginas);
 
         if (MostrarHistorial)
             _paginaHistorial = paginaActual;
@@ -283,7 +294,9 @@ public partial class MyAppointmentsViewModel : ObservableObject
         coleccion.Clear();
 
         foreach (var cita in citasPagina)
+        {
             coleccion.Add(cita);
+        }
 
         MostrarVacioProximas =
             !MostrarHistorial && citas.Count == 0;
@@ -353,7 +366,9 @@ public partial class MyAppointmentsViewModel : ObservableObject
             !cita.PuedePagar ||
             _procesandoPago ||
             _cancelando)
+        {
             return;
+        }
 
         _procesandoPago = true;
 
@@ -362,17 +377,21 @@ public partial class MyAppointmentsViewModel : ObservableObject
             string token = await ObtenerTokenAsync();
 
             string url = await PagoService.ObtenerUrlCheckoutAsync(
-                cita.Id, token);
+                cita.Id,
+                token);
+
+            // Recordamos qué cita se intentará verificar
+            // cuando el cliente regrese de Stripe.
+            _citaPendienteDeVerificacion = cita.Id;
 
             await Browser.Default.OpenAsync(
-                url, BrowserLaunchMode.SystemPreferred);
-
-            await MostrarAlertaAsync(
-                "Completa tu pago 💗",
-                "Cuando termines en el navegador, regresa a GlamGo y toca \"Ya pagué\".");
+                url,
+                BrowserLaunchMode.SystemPreferred);
         }
         catch (Exception ex)
         {
+            _citaPendienteDeVerificacion = null;
+
             await MostrarAlertaAsync(
                 "No se pudo abrir el pago",
                 ex.Message);
@@ -384,52 +403,76 @@ public partial class MyAppointmentsViewModel : ObservableObject
     }
 
     // =========================================
-    // VERIFICAR PAGO
+    // ACTUALIZAR AUTOMÁTICAMENTE AL REGRESAR
     // =========================================
 
-    [RelayCommand]
-    private async Task VerificarPagoAsync(CitaCliente? cita)
+    public async Task ActualizarAlRegresarAsync()
     {
-        if (cita == null ||
-            !cita.PuedePagar ||
+        if (_actualizandoAlRegresar ||
             _procesandoPago ||
             _cancelando)
+        {
             return;
+        }
 
-        _procesandoPago = true;
+        _actualizandoAlRegresar = true;
 
         try
         {
-            string token = await ObtenerTokenAsync();
+            int? citaId = _citaPendienteDeVerificacion;
 
-            string? estado = await PagoService.VerificarPagoAsync(
-                cita.Id, token);
+            if (citaId.HasValue)
+            {
+                // No requiere ningún botón del cliente.
+                // Consulta el pago directamente en Stripe
+                // mediante la API de GlamGo.
+                bool pagoConfirmado = false;
 
-            if (string.Equals(
-                estado,
-                "pagado",
-                StringComparison.OrdinalIgnoreCase))
-            {
-                await MostrarAlertaAsync(
-                    "Pago confirmado 💗",
-                    "Tu cita ya está pagada.");
+                for (int intento = 0; intento < 3; intento++)
+                {
+                    try
+                    {
+                        string token = await ObtenerTokenAsync();
+
+                        string? estado =
+                            await PagoService.VerificarPagoAsync(
+                                citaId.Value,
+                                token);
+
+                        if (string.Equals(
+                            estado,
+                            "pagado",
+                            StringComparison.OrdinalIgnoreCase))
+                        {
+                            pagoConfirmado = true;
+                            break;
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        // Si la conexión falla, todavía
+                        // podemos actualizar la lista.
+                        break;
+                    }
+
+                    if (intento < 2)
+                    {
+                        await Task.Delay(1500);
+                    }
+                }
+
+                if (pagoConfirmado)
+                {
+                    _citaPendienteDeVerificacion = null;
+                }
             }
-            else
-            {
-                await MostrarAlertaAsync(
-                    "Pago pendiente",
-                    "Todavía no recibimos la confirmación del pago. " +
-                    "Si ya pagaste, espera un momento y vuelve a tocar \"Ya pagué\".");
-            }
-        }
-        catch (Exception ex)
-        {
-            await MostrarAlertaAsync("Pago", ex.Message);
+
+            // Obtiene los estados actuales de PostgreSQL.
+            await CargarCitasAsync();
         }
         finally
         {
-            _procesandoPago = false;
-            await CargarCitasAsync();
+            _actualizandoAlRegresar = false;
         }
     }
 
@@ -445,10 +488,12 @@ public partial class MyAppointmentsViewModel : ObservableObject
             _cancelando ||
             _cargando ||
             _procesandoPago)
+        {
             return;
+        }
 
         bool confirmar = await MostrarConfirmacionAsync(
-            "Cancelar cita 💗",
+            "Cancelar cita",
             $"¿Deseas cancelar tu cita de {cita.Servicio} " +
             $"en {cita.Negocio}?\n\n" +
             "Si realizaste un pago, el reembolso " +
@@ -499,7 +544,7 @@ public partial class MyAppointmentsViewModel : ObservableObject
             }
 
             await MostrarAlertaAsync(
-                "Resultado de la cancelación 💗",
+                "Resultado de la cancelación",
                 mensaje);
         }
         catch (Exception ex)
@@ -555,7 +600,8 @@ public partial class MyAppointmentsViewModel : ObservableObject
     // =========================================
 
     private static Task MostrarAlertaAsync(
-        string titulo, string mensaje)
+        string titulo,
+        string mensaje)
     {
         var pagina = Shell.Current?.CurrentPage;
 
@@ -563,7 +609,9 @@ public partial class MyAppointmentsViewModel : ObservableObject
             return Task.CompletedTask;
 
         return pagina.DisplayAlertAsync(
-            titulo, mensaje, "Aceptar");
+            titulo,
+            mensaje,
+            "Aceptar");
     }
 
     private static Task<bool> MostrarConfirmacionAsync(
@@ -578,7 +626,10 @@ public partial class MyAppointmentsViewModel : ObservableObject
             return Task.FromResult(false);
 
         return pagina.DisplayAlertAsync(
-            titulo, mensaje, aceptar, cancelar);
+            titulo,
+            mensaje,
+            aceptar,
+            cancelar);
     }
 
     // =========================================
@@ -586,11 +637,14 @@ public partial class MyAppointmentsViewModel : ObservableObject
     // =========================================
 
     private static string? LeerTexto(
-        JsonElement elemento, string propiedad)
+        JsonElement elemento,
+        string propiedad)
     {
         if (elemento.ValueKind != JsonValueKind.Object ||
             !elemento.TryGetProperty(propiedad, out var valor))
+        {
             return null;
+        }
 
         return valor.ValueKind switch
         {
@@ -601,7 +655,8 @@ public partial class MyAppointmentsViewModel : ObservableObject
     }
 
     private static int LeerEntero(
-        JsonElement elemento, string propiedad)
+        JsonElement elemento,
+        string propiedad)
     {
         if (elemento.ValueKind == JsonValueKind.Object &&
             elemento.TryGetProperty(propiedad, out var valor) &&
@@ -615,7 +670,8 @@ public partial class MyAppointmentsViewModel : ObservableObject
     }
 
     private static decimal? LeerDecimal(
-        JsonElement elemento, string propiedad)
+        JsonElement elemento,
+        string propiedad)
     {
         string? texto = LeerTexto(elemento, propiedad);
 

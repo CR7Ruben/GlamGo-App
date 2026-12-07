@@ -7,8 +7,7 @@ public partial class MyAppointmentsPage : ContentPage
 {
     private readonly MyAppointmentsViewModel _viewModel;
 
-    public MyAppointmentsPage(
-        MyAppointmentsViewModel viewModel)
+    public MyAppointmentsPage(MyAppointmentsViewModel viewModel)
     {
         InitializeComponent();
 
@@ -20,6 +19,6 @@ public partial class MyAppointmentsPage : ContentPage
     {
         base.OnAppearing();
 
-        await _viewModel.CargarCitasAsync();
+        await _viewModel.ActualizarAlRegresarAsync();
     }
 }

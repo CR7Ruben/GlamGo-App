@@ -18,6 +18,7 @@
                 Padding="24,30,24,25"
                 Spacing="20">
 
+                <!-- VOLVER -->
                 <Button
                     Text="← Volver"
                     BackgroundColor="Transparent"
@@ -25,6 +26,7 @@
                     HorizontalOptions="Start"
                     Command="{Binding VolverCommand}" />
 
+                <!-- TÍTULO -->
                 <Label
                     Text="Reserva tu cita 💗"
                     FontSize="28"
@@ -36,6 +38,39 @@
                     FontSize="15"
                     TextColor="{StaticResource Gray600}" />
 
+                <!-- BOTÓN PARA PROBAR NOTIFICACIONES -->
+                <Border
+                    BackgroundColor="#FFF0F5"
+                    Stroke="#F2DCE5"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="12">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Notificaciones de GlamGo"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource GlamGoText}" />
+
+                        <Label
+                            Text="Comprueba que tu celular puede recibir avisos de reservaciones."
+                            FontSize="12"
+                            TextColor="{StaticResource Gray600}" />
+
+                        <Button
+                            Text="🔔 Probar notificación"
+                            BackgroundColor="{StaticResource GlamGoPink}"
+                            TextColor="White"
+                            FontSize="14"
+                            CornerRadius="12"
+                            HeightRequest="46"
+                            Command="{Binding ProbarNotificacionCommand}" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- INFORMACIÓN DEL SALÓN -->
                 <Border
                     BackgroundColor="White"
                     Stroke="#F2DCE5"
@@ -59,6 +94,7 @@
 
                 </Border>
 
+                <!-- SERVICIO -->
                 <Label
                     Text="Selecciona tu servicio"
                     FontSize="19"
@@ -81,6 +117,7 @@
 
                 </Border>
 
+                <!-- FECHA -->
                 <Label
                     Text="Selecciona una fecha"
                     FontSize="19"
@@ -101,6 +138,7 @@
 
                 </Border>
 
+                <!-- HORARIOS -->
                 <Label
                     Text="Horarios disponibles"
                     FontSize="19"
@@ -145,6 +183,7 @@
 
                 </FlexLayout>
 
+                <!-- ESTILISTAS -->
                 <VerticalStackLayout
                     IsVisible="{Binding MostrarEstilistas}"
                     Spacing="10">
@@ -178,6 +217,7 @@
 
                 </VerticalStackLayout>
 
+                <!-- RESUMEN -->
                 <Border
                     BackgroundColor="#FFF0F5"
                     Stroke="#F2DCE5"
@@ -205,6 +245,7 @@
 
         </ScrollView>
 
+        <!-- BOTÓN FIJO PARA CONFIRMAR -->
         <Border
             Grid.Row="1"
             BackgroundColor="White"

@@ -22,14 +22,15 @@ namespace GlamGo.Mobile.ViewModels;
 public partial class BookingViewModel : ObservableObject
 {
     private readonly HttpClient _http;
+    private readonly INotificacionService _notificaciones;
 
     private int _negocioId;
     private int _servicioInicialId;
     private int _versionDisponibilidad;
-
     private bool _cargandoDatos;
     private bool _datosCargados;
     private bool _confirmando;
+    private HorarioReserva? _horarioSeleccionado;
 
     public ObservableCollection<ServicioReserva> Servicios { get; } = new();
     public ObservableCollection<HorarioReserva> Horarios { get; } = new();
@@ -58,8 +59,7 @@ public partial class BookingViewModel : ObservableObject
     private EstilistaReserva? estilistaSeleccionada;
 
     [ObservableProperty]
-    private string resumen =
-        "Selecciona un servicio y horario.";
+    private string resumen = "Selecciona un servicio y horario.";
 
     [ObservableProperty]
     private bool puedeConfirmar;
@@ -67,13 +67,14 @@ public partial class BookingViewModel : ObservableObject
     [ObservableProperty]
     private string textoConfirmar = "Confirmar reservación 💗";
 
-    private HorarioReserva? _horarioSeleccionado;
-
     public DateTime FechaMinima => DateTime.Today;
 
-    public BookingViewModel(HttpClient http)
+    public BookingViewModel(
+        HttpClient http,
+        INotificacionService notificaciones)
     {
         _http = http;
+        _notificaciones = notificaciones;
     }
 
     public void EstablecerParametros(int negocioId, int servicioId)
@@ -124,7 +125,6 @@ public partial class BookingViewModel : ObservableObject
         {
             await CargarNegocioAsync();
             await CargarServiciosAsync();
-
             _datosCargados = true;
         }
         catch (Exception ex)
@@ -152,10 +152,8 @@ public partial class BookingViewModel : ObservableObject
         if (negocio.ValueKind != JsonValueKind.Object)
             throw new Exception("No se encontró el negocio.");
 
-        string nombre = LeerTexto(negocio, "nombre")
-                        ?? "Salón de belleza";
-
-        SalonName = "🌸 " + nombre;
+        SalonName = "🌸 " +
+            (LeerTexto(negocio, "nombre") ?? "Salón de belleza");
     }
 
     private async Task CargarServiciosAsync()
@@ -165,9 +163,7 @@ public partial class BookingViewModel : ObservableObject
 
         using var documento = await LeerRespuestaAsync(respuesta);
 
-        var data = ObtenerPropiedad(
-            documento.RootElement, "data");
-
+        var data = ObtenerPropiedad(documento.RootElement, "data");
         var serviciosJson = ObtenerPropiedad(data, "servicios");
 
         if (serviciosJson.ValueKind != JsonValueKind.Array)
@@ -179,9 +175,7 @@ public partial class BookingViewModel : ObservableObject
         foreach (var item in serviciosJson.EnumerateArray())
         {
             int id = LeerEntero(item, "id");
-
-            if (id <= 0)
-                continue;
+            if (id <= 0) continue;
 
             servicios.Add(new ServicioReserva
             {
@@ -233,13 +227,10 @@ public partial class BookingViewModel : ObservableObject
 
         _horarioSeleccionado = null;
         EstilistaSeleccionada = null;
-
         Horarios.Clear();
         Estilistas.Clear();
-
         MostrarEstilistas = false;
         PuedeConfirmar = false;
-
         ActualizarResumen();
 
         var servicio = ServicioSeleccionado;
@@ -311,9 +302,7 @@ public partial class BookingViewModel : ObservableObject
                     foreach (var estilista in estilistasJson.EnumerateArray())
                     {
                         int id = LeerEntero(estilista, "id");
-
-                        if (id <= 0)
-                            continue;
+                        if (id <= 0) continue;
 
                         estilistasDisponibles.Add(new EstilistaReserva
                         {
@@ -391,7 +380,8 @@ public partial class BookingViewModel : ObservableObject
         ActualizarResumen();
     }
 
-    partial void OnEstilistaSeleccionadaChanged(EstilistaReserva? value)
+    partial void OnEstilistaSeleccionadaChanged(
+        EstilistaReserva? value)
     {
         ActualizarEstadoConfirmacion();
         ActualizarResumen();
@@ -545,7 +535,21 @@ public partial class BookingViewModel : ObservableObject
                 throw new Exception(
                     "La cita se creó, pero no recibimos su identificador. Revísala en Mis citas.");
 
-            // Si Stripe falla, la cita permanece apartada.
+            // NOTIFICACIÓN LOCAL DE CITA APARTADA
+            try
+            {
+                await _notificaciones.MostrarAsync(
+                    "¡Reservación creada! 💗",
+                    $"Tu cita #{citaId} en {SalonName} fue apartada. " +
+                    "Completa el pago para continuar con la confirmación.");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "No se pudo mostrar la notificación: " + ex.Message);
+            }
+
+            // STRIPE: la cita permanece apartada si falla el pago.
             string? urlPago = null;
             string? errorPago = null;
 
@@ -604,6 +608,35 @@ public partial class BookingViewModel : ObservableObject
             _confirmando = false;
             TextoConfirmar = "Confirmar reservación 💗";
             ActualizarEstadoConfirmacion();
+        }
+    }
+
+    // BOTÓN DE PRUEBA PARA LA DEMOSTRACIÓN
+    [RelayCommand]
+    private async Task ProbarNotificacionAsync()
+    {
+        try
+        {
+            bool permitido =
+                await _notificaciones.SolicitarPermisoAsync();
+
+            if (!permitido)
+            {
+                await MostrarAlertaAsync(
+                    "Permiso necesario",
+                    "Activa las notificaciones de GlamGo " +
+                    "en los ajustes de Android.");
+                return;
+            }
+
+            await _notificaciones.MostrarAsync(
+                "¡Hola desde GlamGo! 💗",
+                "Las notificaciones locales están funcionando correctamente.");
+        }
+        catch (Exception ex)
+        {
+            await MostrarAlertaAsync(
+                "Notificaciones", ex.Message);
         }
     }
 
@@ -697,15 +730,11 @@ public partial class BookingViewModel : ObservableObject
 
         if (valor.ValueKind == JsonValueKind.Number &&
             valor.TryGetInt32(out int numero))
-        {
             return numero;
-        }
 
         if (valor.ValueKind == JsonValueKind.String &&
             int.TryParse(valor.GetString(), out int numeroTexto))
-        {
             return numeroTexto;
-        }
 
         return 0;
     }
@@ -717,9 +746,7 @@ public partial class BookingViewModel : ObservableObject
 
         if (valor.ValueKind == JsonValueKind.Number &&
             valor.TryGetDecimal(out decimal numero))
-        {
             return numero;
-        }
 
         if (valor.ValueKind == JsonValueKind.String &&
             decimal.TryParse(
@@ -727,9 +754,7 @@ public partial class BookingViewModel : ObservableObject
                 NumberStyles.Number,
                 CultureInfo.InvariantCulture,
                 out decimal numeroTexto))
-        {
             return numeroTexto;
-        }
 
         return 0;
     }

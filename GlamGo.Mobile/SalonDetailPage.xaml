@@ -7,330 +7,483 @@
     xmlns:models="clr-namespace:GlamGo.Mobile.Models"
     x:Class="GlamGo.Mobile.SalonDetailPage"
     x:DataType="viewModels:SalonDetailViewModel"
-    BackgroundColor="#FDF3F5"
+    BackgroundColor="#FFFFFF"
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="*,Auto">
 
-        <!-- ================================= -->
-        <!-- CONTENIDO -->
-        <!-- ================================= -->
-
         <ScrollView Grid.Row="0">
-
             <VerticalStackLayout
                 Spacing="0"
-                Padding="0,0,0,25">
+                Padding="0,0,0,30">
 
-                <!-- ================================= -->
                 <!-- ENCABEZADO -->
-                <!-- ================================= -->
-
                 <Grid
-                    BackgroundColor="#FBE3EB"
-                    Padding="24,22,24,24">
+                    Padding="20,15"
+                    ColumnDefinitions="Auto,*"
+                    BackgroundColor="White">
 
-                    <VerticalStackLayout Spacing="15">
+                    <Label
+                        Text="←"
+                        FontSize="27"
+                        TextColor="#28242A"
+                        VerticalOptions="Center">
 
-                        <!-- VOLVER -->
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding VolverCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
 
-                        <Label
-                            Text="← Volver"
-                            FontSize="15"
-                            FontAttributes="Bold"
-                            TextColor="#D85C89">
-
-                            <Label.GestureRecognizers>
-
-                                <TapGestureRecognizer
-                                    Command="{Binding VolverCommand}"/>
-
-                            </Label.GestureRecognizers>
-
-                        </Label>
-
-                        <!-- MARCA -->
-
-                        <Label
-                            Text="GLAMGO"
-                            FontSize="11"
-                            FontAttributes="Bold"
-                            CharacterSpacing="2"
-                            TextColor="#D85C89"/>
-
-                        <!-- NOMBRE DEL SALÓN -->
-
-                        <Label
-                            Text="{Binding NombreSalon}"
-                            FontSize="28"
-                            FontAttributes="Bold"
-                            TextColor="#2D2327"/>
-
-                        <!-- DESCRIPCIÓN -->
-
-                        <Label
-                            Text="{Binding DescripcionSalon}"
-                            FontSize="14"
-                            TextColor="#665B60"
-                            LineBreakMode="WordWrap"
-                            IsVisible="{Binding MostrarDescripcionSalon}"/>
-
-                    </VerticalStackLayout>
-
+                    <Label
+                        Grid.Column="1"
+                        Text="GLAMGO"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        CharacterSpacing="3"
+                        HorizontalTextAlignment="Center"
+                        VerticalOptions="Center"
+                        TextColor="#D85C89"/>
                 </Grid>
 
-                <!-- ================================= -->
-                <!-- IMAGEN DEL NEGOCIO -->
-                <!-- ================================= -->
-
+                <!-- PORTADA DEL NEGOCIO -->
                 <Grid
-                    HeightRequest="200"
-                    BackgroundColor="#F5E4EA">
+                    HeightRequest="185"
+                    BackgroundColor="#F8EDF1">
 
                     <Image
                         Source="{Binding ImagenSalonUrl}"
                         Aspect="AspectFill"
                         IsVisible="{Binding MostrarImagenSalon}"/>
 
-                    <!-- IMAGEN PREDETERMINADA -->
-
                     <Label
-                        Text="GlamGo ✦"
-                        FontFamily="serif"
-                        FontSize="30"
+                        Text="GLAMGO ✦"
+                        FontSize="25"
+                        FontAttributes="Bold"
                         TextColor="#D85C89"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         IsVisible="{Binding MostrarImagenPlaceholder}"/>
-
                 </Grid>
 
-                <!-- ================================= -->
-                <!-- INFORMACIÓN Y SERVICIOS -->
-                <!-- ================================= -->
-
+                <!-- INFORMACIÓN PRINCIPAL -->
                 <VerticalStackLayout
-                    Padding="24,24,24,0"
-                    Spacing="18">
+                    Padding="20,18,20,16"
+                    Spacing="7">
 
-                    <!-- ================================= -->
-                    <!-- INFORMACIÓN DEL SALÓN -->
-                    <!-- ================================= -->
+                    <Label
+                        Text="{Binding NombreSalon}"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        TextColor="#242027"/>
 
-                    <Border
-                        BackgroundColor="#FFFFFF"
-                        Stroke="#F0DEE5"
-                        StrokeThickness="1"
-                        StrokeShape="RoundRectangle 18"
-                        Padding="18">
+                    <Label
+                        Text="{Binding DescripcionSalon}"
+                        FontSize="13"
+                        TextColor="#79737A"
+                        IsVisible="{Binding MostrarDescripcionSalon}"
+                        MaxLines="2"/>
 
-                        <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="{Binding CalificacionGeneral}"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="#D85C89"
+                        Margin="0,4,0,0"/>
 
-                            <Label
-                                Text="Información del negocio"
-                                FontSize="17"
-                                FontAttributes="Bold"
-                                TextColor="#2D2327"/>
 
-                            <!-- UBICACIÓN -->
+                    <!-- DIRECCIÓN DEL NEGOCIO -->
+                        <Label
+                            Text="{Binding UbicacionSalon}"
+                            FontSize="13"
+                            TextColor="#777079"
+                            IsVisible="{Binding MostrarUbicacionSalon}"
+                            LineBreakMode="WordWrap"
+                            Margin="0,4,0,0"/>
 
-                            <Label
-                                Text="{Binding UbicacionSalon}"
-                                FontSize="13"
-                                TextColor="#665B60"
-                                IsVisible="{Binding MostrarUbicacionSalon}"/>
+                            <!-- TELÉFONO DEL NEGOCIO -->
+                        <Label
+                            Text="{Binding TelefonoSalon}"
+                            FontSize="13"
+                            TextColor="#777079"
+                            IsVisible="{Binding MostrarTelefonoSalon}"
+                            Margin="0,2,0,0"/>
+                </VerticalStackLayout>
 
-                            <!-- TELÉFONO -->
+                <BoxView
+                    HeightRequest="7"
+                    Color="#F8F6F7"/>
 
-                            <Label
-                                Text="{Binding TelefonoSalon}"
-                                FontSize="13"
-                                TextColor="#665B60"
-                                IsVisible="{Binding MostrarTelefonoSalon}"/>
+                <!-- SERVICIOS HORIZONTALES -->
+                <VerticalStackLayout
+                    Padding="20,20,0,20"
+                    Spacing="14">
 
-                        </VerticalStackLayout>
-
-                    </Border>
-
-                    <!-- ================================= -->
-                    <!-- TÍTULO DE SERVICIOS -->
-                    <!-- ================================= -->
-
-                    <Grid ColumnDefinitions="*,Auto">
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        Padding="0,0,20,0">
 
                         <Label
-                            Text="Nuestros servicios"
-                            FontSize="21"
+                            Text="Servicios"
+                            FontSize="22"
                             FontAttributes="Bold"
-                            TextColor="#2D2327"/>
+                            TextColor="#242027"/>
 
                         <Label
                             Grid.Column="1"
                             Text="{Binding CantidadServicios}"
                             FontSize="12"
-                            TextColor="#D85C89"
+                            TextColor="#89818A"
                             VerticalOptions="Center"/>
-
                     </Grid>
 
-                    <!-- ================================= -->
-                    <!-- INDICADOR DE CARGA -->
-                    <!-- ================================= -->
+                    <Label
+                        Text="Desliza para explorar →"
+                        FontSize="12"
+                        TextColor="#89818A"/>
 
                     <ActivityIndicator
                         IsVisible="{Binding Cargando}"
                         IsRunning="{Binding Cargando}"
-                        Color="#D85C89"
-                        HeightRequest="45"/>
+                        Color="#D85C89"/>
 
-                    <!-- ================================= -->
+                    <ScrollView
+                        Orientation="Horizontal"
+                        HorizontalScrollBarVisibility="Never"
+                        IsVisible="{Binding MostrarServicios}">
+
+                        <HorizontalStackLayout
+                            Spacing="12"
+                            Padding="0,2,20,8"
+                            BindableLayout.ItemsSource="{Binding Servicios}">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate
+                                    x:DataType="models:ServicioSalon">
+
+                                    <!-- TARJETA DEL SERVICIO -->
+                                    <Border
+                                        WidthRequest="210"
+                                        BackgroundColor="White"
+                                        Stroke="#EAE5E8"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 18"
+                                        Padding="0">
+
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding SeleccionarServicioCommand, Source={RelativeSource AncestorType={x:Type viewModels:SalonDetailViewModel}}, x:DataType=viewModels:SalonDetailViewModel}"
+                                                CommandParameter="{Binding Id}"/>
+                                        </Border.GestureRecognizers>
+
+                                        <Grid RowDefinitions="110,Auto">
+
+                                            <!-- FOTO REAL DEL SERVICIO -->
+                                            <Grid
+                                                Grid.Row="0"
+                                                HeightRequest="110"
+                                                BackgroundColor="#F8EAF0">
+
+                                                <!-- Placeholder sin fotografía -->
+                                                <Label
+                                                    Text="✦"
+                                                    FontSize="48"
+                                                    TextColor="#D85C89"
+                                                    Opacity="0.65"
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center"/>
+
+                                                <!-- Fotografía desde Cloudinary -->
+                                                <Image
+                                                    Source="{Binding ImagenUrl}"
+                                                    Aspect="AspectFill"
+                                                    IsVisible="{Binding TieneImagen}"/>
+
+                                                <!-- Precio -->
+                                                <Border
+                                                    BackgroundColor="White"
+                                                    StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 10"
+                                                    Padding="8,4"
+                                                    HorizontalOptions="End"
+                                                    VerticalOptions="Start"
+                                                    Margin="8">
+
+                                                    <Label
+                                                        Text="{Binding PrecioTexto}"
+                                                        FontSize="13"
+                                                        FontAttributes="Bold"
+                                                        TextColor="#D85C89"/>
+                                                </Border>
+
+                                            </Grid>
+
+                                            <!-- DATOS DEL SERVICIO -->
+                                            <VerticalStackLayout
+                                                Grid.Row="1"
+                                                Padding="13"
+                                                Spacing="8">
+
+                                                <Label
+                                                    Text="{Binding Nombre}"
+                                                    FontSize="16"
+                                                    FontAttributes="Bold"
+                                                    TextColor="#29252B"
+                                                    MaxLines="2"
+                                                    LineBreakMode="TailTruncation"/>
+
+                                                <Label
+                                                    Text="{Binding DuracionTexto}"
+                                                    FontSize="12"
+                                                    TextColor="#777079"/>
+
+                                                <Label
+                                                    Text="{Binding Descripcion}"
+                                                    FontSize="12"
+                                                    TextColor="#777079"
+                                                    MaxLines="2"
+                                                    IsVisible="{Binding TieneDescripcion}"
+                                                    LineBreakMode="TailTruncation"/>
+
+                                                <Grid
+                                                    ColumnDefinitions="*,Auto"
+                                                    Margin="0,6,0,0">
+
+                                                    <Label
+                                                        Text="Seleccionar"
+                                                        FontSize="13"
+                                                        FontAttributes="Bold"
+                                                        TextColor="#D85C89"
+                                                        VerticalOptions="Center"/>
+
+                                                    <Label
+                                                        Grid.Column="1"
+                                                        Text="＋"
+                                                        FontSize="22"
+                                                        TextColor="#D85C89"/>
+                                                </Grid>
+
+                                            </VerticalStackLayout>
+
+                                        </Grid>
+                                    </Border>
+
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
                     <!-- MENSAJE SIN SERVICIOS -->
-                    <!-- ================================= -->
-
                     <Border
-                        BackgroundColor="#FFFFFF"
-                        Stroke="#F0DEE5"
-                        StrokeThickness="1"
-                        StrokeShape="RoundRectangle 18"
-                        Padding="22"
+                        BackgroundColor="#FAF7F9"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="18"
+                        Margin="0,0,20,0"
                         IsVisible="{Binding MostrarVacio}">
 
-                        <VerticalStackLayout Spacing="10">
+                        <VerticalStackLayout Spacing="6">
 
                             <Label
                                 Text="{Binding TituloVacio}"
-                                FontSize="16"
                                 FontAttributes="Bold"
-                                TextColor="#2D2327"
-                                HorizontalTextAlignment="Center"/>
+                                FontSize="15"
+                                TextColor="#29252B"/>
 
                             <Label
                                 Text="{Binding DescripcionVacio}"
                                 FontSize="13"
-                                TextColor="#665B60"
-                                HorizontalTextAlignment="Center"/>
+                                TextColor="#777079"/>
 
                         </VerticalStackLayout>
-
                     </Border>
 
-                    <!-- ================================= -->
-                    <!-- LISTA DE SERVICIOS REALES -->
-                    <!-- ================================= -->
+                </VerticalStackLayout>
+
+                <BoxView
+                    HeightRequest="7"
+                    Color="#F8F6F7"/>
+
+                <!-- GALERÍA DE TRABAJOS -->
+                <VerticalStackLayout
+                    Padding="20,20,0,20"
+                    Spacing="12"
+                    IsVisible="{Binding MostrarFotosTrabajos}">
+
+                    <Label
+                        Text="Trabajos realizados"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#242027"/>
+
+                    <ScrollView
+                        Orientation="Horizontal"
+                        HorizontalScrollBarVisibility="Never">
+
+                        <HorizontalStackLayout
+                            Spacing="10"
+                            Padding="0,0,20,4"
+                            BindableLayout.ItemsSource="{Binding FotosTrabajos}">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate
+                                    x:DataType="viewModels:FotoTrabajoSalon">
+
+                                    <Border
+                                        WidthRequest="165"
+                                        Stroke="#EAE5E8"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 14"
+                                        BackgroundColor="White">
+
+                                        <Grid RowDefinitions="150,Auto">
+
+                                            <Image
+                                                Source="{Binding ImagenUrl}"
+                                                HeightRequest="150"
+                                                Aspect="AspectFill"/>
+
+                                            <Label
+                                                Grid.Row="1"
+                                                Text="{Binding Descripcion}"
+                                                FontSize="12"
+                                                TextColor="#777079"
+                                                Padding="10,8"
+                                                MaxLines="2"/>
+
+                                        </Grid>
+                                    </Border>
+
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
+                </VerticalStackLayout>
+
+                <!-- RESEÑAS -->
+                <VerticalStackLayout
+                    Padding="20,20,20,24"
+                    Spacing="15">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label
+                            Text="Opiniones"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#242027"/>
+
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding CalificacionGeneral}"
+                            FontSize="12"
+                            TextColor="#D85C89"
+                            VerticalOptions="Center"/>
+                    </Grid>
 
                     <VerticalStackLayout
-                        Spacing="12"
-                        IsVisible="{Binding MostrarServicios}"
-                        BindableLayout.ItemsSource="{Binding Servicios}">
+                        Spacing="0"
+                        IsVisible="{Binding MostrarResenas}"
+                        BindableLayout.ItemsSource="{Binding Resenas}">
 
                         <BindableLayout.ItemTemplate>
-
                             <DataTemplate
-                                x:DataType="models:ServicioSalon">
+                                x:DataType="viewModels:ResenaPublicaSalon">
 
-                                <Border
-                                    BackgroundColor="#FFFFFF"
-                                    Stroke="#F0DEE5"
-                                    StrokeThickness="1"
-                                    StrokeShape="RoundRectangle 16"
-                                    Padding="16">
+                                <VerticalStackLayout
+                                    Spacing="10"
+                                    Padding="0,14">
 
-                                    <Grid
-                                        ColumnDefinitions="*,Auto"
-                                        RowDefinitions="Auto,Auto,Auto,Auto"
-                                        ColumnSpacing="12"
-                                        RowSpacing="8">
-
-                                        <!-- NOMBRE -->
+                                    <Grid ColumnDefinitions="*,Auto">
 
                                         <Label
-                                            Grid.Row="0"
-                                            Grid.Column="0"
-                                            Text="{Binding Nombre}"
-                                            FontSize="16"
+                                            Text="{Binding Cliente}"
+                                            FontSize="14"
                                             FontAttributes="Bold"
-                                            TextColor="#2D2327"
-                                            LineBreakMode="WordWrap"/>
-
-                                        <!-- PRECIO -->
+                                            TextColor="#29252B"/>
 
                                         <Label
-                                            Grid.Row="0"
                                             Grid.Column="1"
-                                            Text="{Binding PrecioTexto}"
-                                            FontSize="16"
-                                            FontAttributes="Bold"
-                                            TextColor="#D85C89"
-                                            VerticalOptions="Start"/>
-
-                                        <!-- DURACIÓN -->
-
-                                        <Label
-                                            Grid.Row="1"
-                                            Grid.ColumnSpan="2"
-                                            Text="{Binding DuracionTexto}"
-                                            FontSize="12"
-                                            TextColor="#665B60"/>
-
-                                        <!-- DESCRIPCIÓN -->
-
-                                        <Label
-                                            Grid.Row="2"
-                                            Grid.ColumnSpan="2"
-                                            Text="{Binding Descripcion}"
-                                            FontSize="13"
-                                            TextColor="#665B60"
-                                            IsVisible="{Binding TieneDescripcion}"
-                                            LineBreakMode="WordWrap"/>
-
-                                        <!-- ================================= -->
-                                        <!-- SELECCIONAR SERVICIO -->
-                                        <!-- ================================= -->
-
-                                        <Button
-                                            Grid.Row="3"
-                                            Grid.ColumnSpan="2"
-                                            Text="Reservar este servicio"
-                                            BackgroundColor="#F5E4EA"
-                                            TextColor="#D85C89"
-                                            FontAttributes="Bold"
-                                            CornerRadius="12"
-                                            HeightRequest="44"
-                                            Command="{Binding SeleccionarServicioCommand, Source={RelativeSource AncestorType={x:Type viewModels:SalonDetailViewModel}}, x:DataType=viewModels:SalonDetailViewModel}"
-                                            CommandParameter="{Binding Id}"/>
-
+                                            Text="{Binding Fecha}"
+                                            FontSize="11"
+                                            TextColor="#999199"/>
                                     </Grid>
 
-                                </Border>
+                                    <!-- ESTRELLAS -->
+                                    <Label
+                                        Text="{Binding Estrellas}"
+                                        FontSize="16"
+                                        TextColor="#D85C89"/>
+
+                                    <!-- COMENTARIO -->
+                                    <Label
+                                        Text="{Binding Comentario}"
+                                        FontSize="13"
+                                        TextColor="#5F5961"
+                                        LineBreakMode="WordWrap"/>
+
+                                    <!-- RESPUESTA DEL NEGOCIO -->
+                                    <Border
+                                        IsVisible="{Binding TieneRespuesta}"
+                                        BackgroundColor="#FBF5F8"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12">
+
+                                        <VerticalStackLayout Spacing="4">
+
+                                            <Label
+                                                Text="Respuesta del negocio"
+                                                FontSize="11"
+                                                FontAttributes="Bold"
+                                                TextColor="#D85C89"/>
+
+                                            <Label
+                                                Text="{Binding Respuesta}"
+                                                FontSize="12"
+                                                TextColor="#69616A"
+                                                LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                    <BoxView
+                                        HeightRequest="1"
+                                        Color="#F0ECEE"
+                                        Margin="0,8,0,0"/>
+
+                                </VerticalStackLayout>
 
                             </DataTemplate>
-
                         </BindableLayout.ItemTemplate>
-
                     </VerticalStackLayout>
+
+                    <Label
+                        Text="{Binding MensajeResenas}"
+                        FontSize="13"
+                        TextColor="#777079"/>
 
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
-
         </ScrollView>
 
-        <!-- ================================= -->
-        <!-- BOTÓN INFERIOR DE RESERVACIÓN -->
-        <!-- ================================= -->
-
+        <!-- BOTÓN INFERIOR -->
         <Border
             Grid.Row="1"
-            BackgroundColor="#FFFFFF"
-            Stroke="#F0DEE5"
+            BackgroundColor="White"
+            Stroke="#F0ECEE"
             StrokeThickness="1"
-            Padding="24,12">
+            Padding="20,12">
 
             <Button
                 Text="{Binding TextoBotonReserva}"
                 BackgroundColor="#D85C89"
-                TextColor="#FFFFFF"
-                HeightRequest="54"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="14"
+                HeightRequest="52"
                 CornerRadius="14"
                 IsEnabled="{Binding PuedeReservar}"
                 Command="{Binding ReservarCommand}"/>
@@ -338,5 +491,4 @@
         </Border>
 
     </Grid>
-
 </ContentPage>

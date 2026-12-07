@@ -14,6 +14,12 @@ public class ServicioSalon
 
     public int DuracionMin { get; set; }
 
+    // Fotografía real del servicio
+    public string? ImagenUrl { get; set; }
+
+    public bool TieneImagen =>
+        !string.IsNullOrWhiteSpace(ImagenUrl);
+
     public string PrecioTexto =>
         Precio.ToString(
             "C2",

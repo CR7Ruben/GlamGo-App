@@ -32,6 +32,13 @@ public static class MauiProgram
 
         builder.Services.AddSingleton<ApiService>();
 
+        #if ANDROID
+            builder.Services.AddSingleton<
+            INotificacionService,
+            GlamGo.Mobile.Platforms.Android.NotificacionAndroidService>();
+        #endif
+
+
         builder.Services.AddSingleton<FavoritosService>();
 
         builder.Services.AddTransient<MyReviewsService>();

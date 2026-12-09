@@ -156,6 +156,6 @@ Cuando una prueba falle, se debe registrar el problema, el entorno donde ocurri�
 
 El presente informe establece los casos necesarios para verificar la aplicación móvil GlamGo desde la perspectiva del cliente. Se consideran las funciones principales para explorar negocios y servicios de belleza, consultar información, seleccionar horarios y solicitar citas.
 
-También se contemplan pruebas de integración, seguridad y permisos, además de la verificación en los entornos Debug y Release. Para completar el entregable, será necesario ejecutar los casos, adjuntar capturas o registros como evidencia y actualizar los resultados obtenidos.
+También se contemplan pruebas de integración, seguridad y permisos, además de la verificación en los entornos Debug y Release.
 
 De esta manera, el equipo podrá identificar fallas, dar seguimiento a las correcciones y comprobar que las funciones de la aplicación móvil cumplan con los resultados esperados.
